@@ -71,8 +71,8 @@ jobs:
                   applicationId 'com.autobaza.app'
                   minSdk 23
                   targetSdk 35
-                  versionCode 2
-                  versionName '1.1'
+                  versionCode 4
+                  versionName '1.3'
               }
           }
           EOF
@@ -89,7 +89,6 @@ jobs:
 
                   <activity
                       android:name=".MainActivity"
-                      android:configChanges="orientation|screenSize"
                       android:exported="true">
 
                       <intent-filter>
@@ -120,29 +119,17 @@ jobs:
               android:height="108dp"
               android:viewportWidth="108"
               android:viewportHeight="108">
-
-              <path
-                  android:fillColor="#19B957"
+              <path android:fillColor="#19B957"
                   android:pathData="M0,0h108v108h-108z"/>
-
-              <path
-                  android:fillColor="#FFFFFF"
+              <path android:fillColor="#FFFFFF"
                   android:pathData="M20,60 L27,43 Q29,38 35,38 L73,38 Q79,38 82,44 L89,60 L93,64 L93,78 L15,78 L15,64 Z"/>
-
-              <path
-                  android:fillColor="#087D36"
+              <path android:fillColor="#087D36"
                   android:pathData="M33,43 L25,59 L83,59 L75,43 Z"/>
-
-              <path
-                  android:fillColor="#19B957"
+              <path android:fillColor="#19B957"
                   android:pathData="M18,66h72v7h-72z"/>
-
-              <path
-                  android:fillColor="#FFFFFF"
+              <path android:fillColor="#FFFFFF"
                   android:pathData="M24,75a8,8 0,1 0,16 0a8,8 0,1 0,-16 0 M68,75a8,8 0,1 0,16 0a8,8 0,1 0,-16 0"/>
-
-              <path
-                  android:fillColor="#087D36"
+              <path android:fillColor="#087D36"
                   android:pathData="M28,75a4,4 0,1 0,8 0a4,4 0,1 0,-8 0 M72,75a4,4 0,1 0,8 0a4,4 0,1 0,-8 0"/>
           </vector>
           EOF
@@ -152,14 +139,46 @@ jobs:
 
           import android.app.Activity;
           import android.os.Bundle;
+          import android.content.Intent;
+          import android.net.Uri;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
           import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
+          import android.webkit.ValueCallback;
+          import android.webkit.WebResourceRequest;
 
           public class MainActivity extends Activity {
 
               private WebView webView;
+              private ValueCallback<Uri[]> filePathCallback;
+              private static final int FILE_CHOOSER_RESULT_CODE = 1001;
+
+              private boolean openExternal(String url) {
+                  try {
+                      Intent intent;
+
+                      if (url.startsWith("tel:")) {
+                          intent = new Intent(
+                              Intent.ACTION_DIAL,
+                              Uri.parse(url)
+                          );
+                      } else if (url.startsWith("mailto:")) {
+                          intent = new Intent(
+                              Intent.ACTION_SENDTO,
+                              Uri.parse(url)
+                          );
+                      } else {
+                          return false;
+                      }
+
+                      startActivity(intent);
+                      return true;
+
+                  } catch (Exception e) {
+                      return false;
+                  }
+              }
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
@@ -172,13 +191,94 @@ jobs:
                   settings.setJavaScriptEnabled(true);
                   settings.setDomStorageEnabled(true);
                   settings.setAllowFileAccess(true);
+                  settings.setAllowContentAccess(true);
 
-                  webView.setWebViewClient(new WebViewClient());
-                  webView.setWebChromeClient(new WebChromeClient());
+                  webView.setWebViewClient(new WebViewClient() {
+
+                      @Override
+                      public boolean shouldOverrideUrlLoading(
+                              WebView view,
+                              WebResourceRequest request) {
+
+                          String url = request.getUrl().toString();
+                          return openExternal(url);
+                      }
+
+                      @Override
+                      public boolean shouldOverrideUrlLoading(
+                              WebView view,
+                              String url) {
+
+                          return openExternal(url);
+                      }
+                  });
+
+                  webView.setWebChromeClient(new WebChromeClient() {
+
+                      @Override
+                      public boolean onShowFileChooser(
+                              WebView view,
+                              ValueCallback<Uri[]> callback,
+                              FileChooserParams params) {
+
+                          if (filePathCallback != null) {
+                              filePathCallback.onReceiveValue(null);
+                          }
+
+                          filePathCallback = callback;
+
+                          try {
+                              Intent intent = params.createIntent();
+
+                              startActivityForResult(
+                                  intent,
+                                  FILE_CHOOSER_RESULT_CODE
+                              );
+
+                          } catch (Exception e) {
+                              filePathCallback = null;
+                              return false;
+                          }
+
+                          return true;
+                      }
+                  });
 
                   webView.loadUrl(
                       "https://karopnikitoss-lgtm.github.io/Auto_Baza/"
                   );
+              }
+
+              @Override
+              protected void onActivityResult(
+                      int requestCode,
+                      int resultCode,
+                      Intent data) {
+
+                  super.onActivityResult(
+                      requestCode,
+                      resultCode,
+                      data
+                  );
+
+                  if (requestCode == FILE_CHOOSER_RESULT_CODE) {
+
+                      if (filePathCallback == null) {
+                          return;
+                      }
+
+                      Uri[] results = null;
+
+                      if (resultCode == RESULT_OK && data != null) {
+                          results = FileChooserParams.parseResult(
+                              resultCode,
+                              data
+                          );
+                      }
+
+                      filePathCallback.onReceiveValue(results);
+                      filePathCallback = null;
+                  }
               }
 
               @Override
