@@ -1,0 +1,12 @@
+
+{
+  "name": "АвтоБаза",
+  "short_name": "АвтоБаза",
+  "description": "Учёт автомобилей и клиентов",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf8f0",
+  "theme_color": "#16833b"
+}
