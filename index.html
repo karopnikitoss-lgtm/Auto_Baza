@@ -5,10 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#16833b">
-
-<!-- Подключение автономного режима -->
 <link rel="manifest" href="./manifest.json">
-
 <title>АвтоБаза</title>
 
 <style>
@@ -95,9 +92,11 @@ input:focus,textarea:focus{
 }
 
 label{
+  display:block;
   font-weight:bold;
   font-size:14px;
   color:#432879;
+  margin-top:5px;
 }
 
 textarea{
@@ -146,12 +145,22 @@ textarea{
   padding:11px;
   margin:8px 0;
   overflow-wrap:anywhere;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.doc-row button{
+  padding:7px 10px;
+  font-size:13px;
 }
 
 #status{
   font-size:13px;
   margin:10px 0;
   color:#526357;
+  text-align:center;
 }
 
 .price{
@@ -186,13 +195,710 @@ textarea{
   box-shadow:0 3px 10px #43208030;
 }
 
-.call-button:active{
-  transform:scale(.98);
-}
+.call-button:active{transform:scale(.98)}
 
 .car-info{
   color:#555;
   line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.empty{
+  text-align:center;
+  color:#777;
+  padding:25px 10px;
+}
+
+.section-title{
+  margin-top:22px;
+  color:#38216e;
+}
+
+.file-label{
+  display:block;
+  padding:13px;
+  border-radius:10px;
+  background:#eee8ff;
+  color:#5425a0;
+  text-align:center;
+  font-weight:bold;
+  margin:8px 0 14px;
+  cursor:pointer;
+}
+
+.file-label input{display:none}
+
+@media(max-width:360px){
+  .actions{flex-direction:column}
+  .photo-grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
+
+<body>
+
+<header>
+  <h1>🚘 АвтоБаза</h1>
+  <p>Удобный учёт автомобилей и клиентов</p>
+</header>
+
+<div id="status">Загрузка приложения...</div>
+
+<button class="primary" id="addCarBtn">＋ Добавить автомобиль</button>
+
+<div id="form" class="card hidden">
+  <h2 id="formTitle">Новый автомобиль</h2>
+
+  <label for="carName">Название автомобиля</label>
+  <input id="carName" type="text" placeholder="Например: BMW X5">
+
+  <label for="carPrice">Цена автомобиля (₽)</label>
+  <input id="carPrice" type="number" inputmode="decimal" placeholder="Например: 2500000">
+
+  <label for="carYear">Год выпуска</label>
+  <input id="carYear" type="number" inputmode="numeric" placeholder="Например: 2022">
+
+  <label for="clientName">Имя клиента</label>
+  <input id="clientName" type="text" placeholder="Имя клиента">
+
+  <label for="clientPhone">Номер телефона клиента</label>
+  <input id="clientPhone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00">
+
+  <label for="carDescription">Описание автомобиля</label>
+  <textarea id="carDescription" placeholder="Дополнительная информация..."></textarea>
+
+  <h3 class="section-title">📷 Фотографии</h3>
+
+  <label class="file-label">
+    ＋ Добавить фотографии
+    <input id="photoInput" type="file" accept="image/*" multiple>
+  </label>
+
+  <div id="formPhotos" class="photo-grid"></div>
+
+  <h3 class="section-title">📄 Документы</h3>
+
+  <label class="file-label">
+    ＋ Добавить документы
+    <input id="documentInput" type="file" multiple>
+  </label>
+
+  <div id="formDocuments"></div>
+
+  <div class="actions">
+    <button class="primary" id="saveBtn">Сохранить</button>
+    <button class="secondary" id="cancelBtn">Отмена</button>
+  </div>
+</div>
+
+<h2 class="section-title">Мои автомобили</h2>
+<div id="carsList"></div>
+
+<script>
+"use strict";
+
+/* =========================
+   НАСТРОЙКИ И ДАННЫЕ
+========================= */
+
+const DB_NAME = "AutoBazaDocuments";
+const DB_VERSION = 1;
+
+let db = null;
+let cars = [];
+let editingCarId = null;
+
+let currentPhotos = [];
+let currentDocuments = [];
+let newPhotos = [];
+let newDocuments = [];
+
+const $ = id => document.getElementById(id);
+
+function setStatus(message){
+  $("status").textContent = message;
+}
+
+function makeId(){
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2);
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function formatPrice(value){
+  const number = Number(value);
+  if(!Number.isFinite(number) || number <= 0) return "Цена не указана";
+  return number.toLocaleString("ru-RU") + " ₽";
+}
+
+/* =========================
+   LOCAL STORAGE
+========================= */
+
+function loadCars(){
+  try{
+    const saved = localStorage.getItem("autobaza_cars");
+    cars = saved ? JSON.parse(saved) : [];
+    if(!Array.isArray(cars)) cars = [];
+  }catch(error){
+    console.error(error);
+    cars = [];
+  }
+}
+
+function saveCars(){
+  localStorage.setItem("autobaza_cars", JSON.stringify(cars));
+}
+
+/* =========================
+   INDEXED DB
+========================= */
+
+function openDatabase(){
+  return new Promise((resolve,reject)=>{
+    if(!("indexedDB" in window)){
+      reject(new Error("IndexedDB не поддерживается"));
+      return;
+    }
+
+    const request = indexedDB.open(DB_NAME,DB_VERSION);
+
+    request.onupgradeneeded = event => {
+      const database = event.target.result;
+
+      if(!database.objectStoreNames.contains("photos")){
+        database.createObjectStore("photos",{keyPath:"id"});
+      }
+
+      if(!database.objectStoreNames.contains("documents")){
+        database.createObjectStore("documents",{keyPath:"id"});
+      }
+    };
+
+    request.onsuccess = () => {
+      db = request.result;
+      resolve(db);
+    };
+
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function dbPut(storeName,data){
+  return new Promise((resolve,reject)=>{
+    if(!db){
+      reject(new Error("База данных не открыта"));
+      return;
+    }
+
+    const transaction = db.transaction(storeName,"readwrite");
+    const store = transaction.objectStore(storeName);
+
+    store.put(data);
+
+    transaction.oncomplete = () => resolve(true);
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+
+function dbDelete(storeName,id){
+  return new Promise((resolve,reject)=>{
+    if(!db){
+      reject(new Error("База данных не открыта"));
+      return;
+    }
+
+    const transaction = db.transaction(storeName,"readwrite");
+    transaction.objectStore(storeName).delete(id);
+
+    transaction.oncomplete = () => resolve(true);
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+function dbGetByCar(storeName,carId){
+  return new Promise((resolve,reject)=>{
+    if(!db){
+      reject(new Error("База данных не открыта"));
+      return;
+    }
+
+    const transaction = db.transaction(storeName,"readonly");
+    const request = transaction.objectStore(storeName).getAll();
+
+    request.onsuccess = () => {
+      resolve(request.result.filter(item=>item.carId===carId));
+    };
+
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/* =========================
+   ФАЙЛЫ И ФОТОГРАФИИ
+========================= */
+
+async function saveFiles(storeName,files,carId){
+  for(const file of files){
+    const item = {
+      id:makeId(),
+      carId:carId,
+      name:file.name,
+      type:file.type || "application/octet-stream",
+      blob:file
+    };
+
+    await dbPut(storeName,item);
+  }
+}
+
+function clearFormFiles(){
+  currentPhotos = [];
+  currentDocuments = [];
+  newPhotos = [];
+  newDocuments = [];
+
+  $("photoInput").value = "";
+  $("documentInput").value = "";
+
+  $("formPhotos").innerHTML = "";
+  $("formDocuments").innerHTML = "";
+}
+
+async function loadFormFiles(carId){
+  clearFormFiles();
+
+  currentPhotos = await dbGetByCar("photos",carId);
+  currentDocuments = await dbGetByCar("documents",carId);
+
+  renderFormPhotos();
+  renderFormDocuments();
+}
+
+function renderFormPhotos(){
+  const container = $("formPhotos");
+  container.innerHTML = "";
+
+  currentPhotos.forEach(photo=>{
+    const url = URL.createObjectURL(photo.blob);
+
+    const item = document.createElement("div");
+    item.className = "photo-item";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Фотография автомобиля";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "×";
+    button.addEventListener("click",async()=>{
+      await dbDelete("photos",photo.id);
+      currentPhotos = currentPhotos.filter(p=>p.id!==photo.id);
+      URL.revokeObjectURL(url);
+      renderFormPhotos();
+    });
+
+    item.append(img,button);
+    container.appendChild(item);
+  });
+
+  newPhotos.forEach((photo,index)=>{
+    const url = URL.createObjectURL(photo);
+    const item = document.createElement("div");
+    item.className = "photo-item";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Новая фотография";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "×";
+    button.addEventListener("click",()=>{
+      newPhotos.splice(index,1);
+      URL.revokeObjectURL(url);
+      renderFormPhotos();
+    });
+
+    item.append(img,button);
+    container.appendChild(item);
+  });
+}
+
+function renderFormDocuments(){
+  const container = $("formDocuments");
+  container.innerHTML = "";
+
+  currentDocuments.forEach(doc=>{
+    const row = document.createElement("div");
+    row.className = "doc-row";
+
+    const name = document.createElement("span");
+    name.textContent = "📄 " + doc.name;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "danger";
+    button.textContent = "Удалить";
+
+    button.addEventListener("click",async()=>{
+      await dbDelete("documents",doc.id);
+      currentDocuments = currentDocuments.filter(d=>d.id!==doc.id);
+      renderFormDocuments();
+    });
+
+    row.append(name,button);
+    container.appendChild(row);
+  });
+
+  newDocuments.forEach((doc,index)=>{
+    const row = document.createElement("div");
+    row.className = "doc-row";
+
+    const name = document.createElement("span");
+    name.textContent = "📄 " + doc.name + " (новый)";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "danger";
+    button.textContent = "Убрать";
+
+    button.addEventListener("click",()=>{
+      newDocuments.splice(index,1);
+      renderFormDocuments();
+    });
+
+    row.append(name,button);
+    container.appendChild(row);
+  });
+}
+
+/* =========================
+   ФОРМА
+========================= */
+
+function resetForm(){
+  editingCarId = null;
+
+  $("carName").value = "";
+  $("carPrice").value = "";
+  $("carYear").value = "";
+  $("clientName").value = "";
+  $("clientPhone").value = "";
+  $("carDescription").value = "";
+
+  $("formTitle").textContent = "Новый автомобиль";
+
+  clearFormFiles();
+}
+
+async function showForm(car=null){
+  resetForm();
+
+  $("form").classList.remove("hidden");
+
+  if(car){
+    editingCarId = car.id;
+
+    $("formTitle").textContent = "Редактирование автомобиля";
+    $("carName").value = car.name || "";
+    $("carPrice").value = car.price || "";
+    $("carYear").value = car.year || "";
+    $("clientName").value = car.client || "";
+    $("clientPhone").value = car.phone || "";
+    $("carDescription").value = car.description || "";
+
+    await loadFormFiles(car.id);
+  }
+
+  $("form").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function hideForm(){
+  $("form").classList.add("hidden");
+  resetForm();
+}
+
+/* =========================
+   СОХРАНЕНИЕ АВТОМОБИЛЯ
+========================= */
+
+async function saveCar(){
+  const name = $("carName").value.trim();
+
+  if(!name){
+    alert("Введите название автомобиля");
+    $("carName").focus();
+    return;
+  }
+
+  const carId = editingCarId || makeId();
+
+  const car = {
+    id:carId,
+    name:name,
+    price:$("carPrice").value.trim(),
+    year:$("carYear").value.trim(),
+    client:$("clientName").value.trim(),
+    phone:$("clientPhone").value.trim(),
+    description:$("carDescription").value.trim(),
+    updatedAt:new Date().toISOString()
+  };
+
+  const oldIndex = cars.findIndex(item=>item.id===carId);
+
+  if(oldIndex>=0){
+    cars[oldIndex] = {...cars[oldIndex],...car};
+  }else{
+    cars.unshift(car);
+  }
+
+  try{
+    await saveFiles("photos",newPhotos,carId);
+    await saveFiles("documents",newDocuments,carId);
+
+    saveCars();
+
+    hideForm();
+    renderCars();
+
+    setStatus("Автомобиль успешно сохранён");
+  }catch(error){
+    console.error(error);
+    alert("Ошибка сохранения файлов: " + error.message);
+  }
+}
+
+/* =========================
+   ОТОБРАЖЕНИЕ АВТОМОБИЛЕЙ
+========================= */
+
+async function renderCarFiles(carId,container){
+  const photos = await dbGetByCar("photos",carId);
+  const documents = await dbGetByCar("documents",carId);
+
+  if(photos.length){
+    const grid = document.createElement("div");
+    grid.className = "photo-grid";
+
+    photos.forEach(photo=>{
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(photo.blob);
+      img.alt = "Фото автомобиля";
+      grid.appendChild(img);
+    });
+
+    container.appendChild(grid);
+  }
+
+  if(documents.length){
+    const heading = document.createElement("h4");
+    heading.textContent = "📄 Документы";
+    container.appendChild(heading);
+
+    documents.forEach(doc=>{
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(doc.blob);
+      link.download = doc.name;
+      link.textContent = "📎 " + doc.name;
+      link.style.display = "block";
+      link.style.margin = "8px 0";
+      link.style.color = "#5425a0";
+      container.appendChild(link);
+    });
+  }
+}
+
+async function renderCars(){
+  const container = $("carsList");
+  container.innerHTML = "";
+
+  if(!cars.length){
+    container.innerHTML =
+      '<div class="card empty">Пока автомобилей нет.<br>Нажмите «Добавить автомобиль».</div>';
+    return;
+  }
+
+  for(const car of cars){
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = "🚘 " + car.name;
+    card.appendChild(title);
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = formatPrice(car.price);
+    card.appendChild(price);
+
+    const info = document.createElement("div");
+    info.className = "car-info";
+
+    const year = document.createElement("div");
+    year.textContent = "Год выпуска: " + (car.year || "Не указан");
+    info.appendChild(year);
+
+    if(car.client){
+      const client = document.createElement("div");
+      client.textContent = "Клиент: " + car.client;
+      info.appendChild(client);
+    }
+
+    if(car.phone){
+      const phone = document.createElement("div");
+      phone.textContent = "Телефон: " + car.phone;
+      info.appendChild(phone);
+    }
+
+    if(car.description){
+      const description = document.createElement("p");
+      description.textContent = car.description;
+      info.appendChild(description);
+    }
+
+    card.appendChild(info);
+
+    if(car.phone){
+      const call = document.createElement("a");
+      call.className = "call-button";
+      call.href = "tel:" + car.phone.replace(/[^\d+]/g,"");
+      call.textContent = "☎ Позвонить клиенту";
+      card.appendChild(call);
+    }
+
+    const files = document.createElement("div");
+    await renderCarFiles(car.id,files);
+    card.appendChild(files);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.className = "secondary";
+    edit.textContent = "✏ Изменить";
+    edit.addEventListener("click",()=>showForm(car));
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Удалить";
+    remove.addEventListener("click",()=>deleteCar(car.id));
+
+    actions.append(edit,remove);
+    card.appendChild(actions);
+
+    container.appendChild(card);
+  }
+}
+
+/* =========================
+   УДАЛЕНИЕ АВТОМОБИЛЯ
+========================= */
+
+async function deleteCar(carId){
+  if(!confirm("Удалить автомобиль и все его фотографии и документы?")){
+    return;
+  }
+
+  try{
+    const photos = await dbGetByCar("photos",carId);
+    const documents = await dbGetByCar("documents",carId);
+
+    for(const photo of photos){
+      await dbDelete("photos",photo.id);
+    }
+
+    for(const doc of documents){
+      await dbDelete("documents",doc.id);
+    }
+
+    cars = cars.filter(car=>car.id!==carId);
+    saveCars();
+
+    await renderCars();
+    setStatus("Автомобиль удалён");
+  }catch(error){
+    console.error(error);
+    alert("Не удалось удалить автомобиль: "+error.message);
+  }
+}
+
+/* =========================
+   ОБРАБОТЧИКИ КНОПОК
+========================= */
+
+$("addCarBtn").addEventListener("click",()=>{
+  showForm();
+});
+
+$("saveBtn").addEventListener("click",()=>{
+  saveCar();
+});
+
+$("cancelBtn").addEventListener("click",()=>{
+  hideForm();
+});
+
+$("photoInput").addEventListener("change",event=>{
+  const files = Array.from(event.target.files || []);
+  newPhotos.push(...files);
+  renderFormPhotos();
+  event.target.value = "";
+});
+
+$("documentInput").addEventListener("change",event=>{
+  const files = Array.from(event.target.files || []);
+  newDocuments.push(...files);
+  renderFormDocuments();
+  event.target.value = "";
+});
+
+/* =========================
+   ЗАПУСК
+========================= */
+
+async function init(){
+  loadCars();
+
+  try{
+    await openDatabase();
+    await renderCars();
+    setStatus("АвтоБаза готова к работе");
+  }catch(error){
+    console.error(error);
+    setStatus("Ошибка открытия базы данных: "+error.message);
+  }
+}
+
+/* =========================
+   АВТОНОМНЫЙ РЕЖИМ
+========================= */
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js")
+      .then(()=>{
+        console.log("Автономный режим подключён");
+      })
+      .catch(error=>{
+        console.error("Ошибка Service Worker:",error);
+      });
+  });
+}
+
+init();
+
+</script>
+</body>
+</html>
