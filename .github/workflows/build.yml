@@ -1,3 +1,4 @@
+
 name: Build AutoBaza APK
 
 on:
@@ -25,15 +26,10 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
 
       - name: Create Android project
         run: |
           mkdir -p app/src/main/java/com/autobaza/app
-          mkdir -p app/src/main/res/values
-          mkdir -p app/src/main/res/drawable
-          mkdir -p app/src/main/res/mipmap
 
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -43,7 +39,6 @@ jobs:
                   gradlePluginPortal()
               }
           }
-
           dependencyResolutionManagement {
               repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
               repositories {
@@ -51,7 +46,6 @@ jobs:
                   mavenCentral()
               }
           }
-
           rootProject.name = "AutoBaza"
           include ':app'
           EOF
@@ -75,13 +69,8 @@ jobs:
                   applicationId 'com.autobaza.app'
                   minSdk 23
                   targetSdk 35
-                  versionCode 5
+                  versionCode 4
                   versionName '1.4'
-              }
-
-              compileOptions {
-                  sourceCompatibility JavaVersion.VERSION_17
-                  targetCompatibility JavaVersion.VERSION_17
               }
           }
           EOF
@@ -94,14 +83,14 @@ jobs:
               <application
                   android:allowBackup="true"
                   android:label="АвтоБаза"
-                  android:icon="@drawable/ic_launcher"
-                  android:roundIcon="@drawable/ic_launcher"
-                  android:theme="@style/AppTheme"
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar"
                   android:usesCleartextTraffic="true">
 
                   <activity
                       android:name=".MainActivity"
-                      android:exported="true">
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden"
+                      android:windowSoftInputMode="adjustResize">
 
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
@@ -111,47 +100,6 @@ jobs:
                   </activity>
               </application>
           </manifest>
-          EOF
-
-          cat > app/src/main/res/values/styles.xml <<'EOF'
-          <resources>
-              <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
-                  <item name="android:fontFamily">sans</item>
-                  <item name="android:colorAccent">#16A34A</item>
-                  <item name="android:statusBarColor">#087A35</item>
-                  <item name="android:navigationBarColor">#087A35</item>
-                  <item name="android:windowLightStatusBar">false</item>
-              </style>
-          </resources>
-          EOF
-
-          cat > app/src/main/res/drawable/ic_launcher.xml <<'EOF'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-              android:width="108dp"
-              android:height="108dp"
-              android:viewportWidth="108"
-              android:viewportHeight="108">
-
-              <path
-                  android:fillColor="#16A34A"
-                  android:pathData="M0,0h108v108h-108z" />
-
-              <path
-                  android:fillColor="#FFFFFF"
-                  android:pathData="M18,59 L25,42 Q27,37 33,37 L75,37 Q81,37 84,43 L91,59 L94,62 L94,76 L86,76 L84,69 L24,69 L22,76 L14,76 L14,62 Z" />
-
-              <path
-                  android:fillColor="#16A34A"
-                  android:pathData="M31,42 L75,42 L81,57 L25,57 Z" />
-
-              <path
-                  android:fillColor="#FFFFFF"
-                  android:pathData="M27,73 A8,8 0,1 0,43 73 A8,8 0,1 0,27 73 M65,73 A8,8 0,1 0,81 73 A8,8 0,1 0,65 73" />
-
-              <path
-                  android:fillColor="#087A35"
-                  android:pathData="M31,73 A4,4 0,1 0,39 73 A4,4 0,1 0,31 73 M69,73 A4,4 0,1 0,77 73 A4,4 0,1 0,69 73" />
-          </vector>
           EOF
 
           cat > app/src/main/java/com/autobaza/app/MainActivity.java <<'EOF'
@@ -165,15 +113,15 @@ jobs:
           import android.webkit.WebViewClient;
           import android.webkit.WebChromeClient;
           import android.webkit.ValueCallback;
-          import android.webkit.WebResourceRequest;
-          import android.widget.Toast;
-          import android.content.ActivityNotFoundException;
+          import android.webkit.WebSettings;
+          import android.graphics.Bitmap;
+          import java.util.ArrayList;
 
           public class MainActivity extends Activity {
 
               private WebView webView;
-              private ValueCallback<Uri[]> filePathCallback;
-              private static final int FILE_CHOOSER_REQUEST_CODE = 1001;
+              private ValueCallback<Uri[]> fileCallback;
+              private static final int FILE_REQUEST = 1001;
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
@@ -182,25 +130,35 @@ jobs:
                   webView = new WebView(this);
                   setContentView(webView);
 
-                  webView.getSettings().setJavaScriptEnabled(true);
-                  webView.getSettings().setDomStorageEnabled(true);
-                  webView.getSettings().setAllowFileAccess(true);
-                  webView.getSettings().setAllowContentAccess(true);
-                  webView.getSettings().setJavaScriptCanOpenWindowsAutomatically(true);
-                  webView.getSettings().setSupportMultipleWindows(false);
+                  WebSettings settings = webView.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setDatabaseEnabled(true);
+                  settings.setAllowFileAccess(true);
+                  settings.setAllowContentAccess(true);
+                  settings.setJavaScriptCanOpenWindowsAutomatically(true);
+                  settings.setSupportMultipleWindows(false);
 
                   webView.setWebViewClient(new WebViewClient() {
 
                       @Override
                       public boolean shouldOverrideUrlLoading(
-                              WebView view, WebResourceRequest request) {
-                          return handleExternalUrl(request.getUrl().toString());
-                      }
-
-                      @Override
-                      public boolean shouldOverrideUrlLoading(
                               WebView view, String url) {
-                          return handleExternalUrl(url);
+
+                          if (url.startsWith("tel:")) {
+                              try {
+                                  Intent intent = new Intent(
+                                      Intent.ACTION_DIAL,
+                                      Uri.parse(url)
+                                  );
+                                  startActivity(intent);
+                              } catch (Exception e) {
+                                  e.printStackTrace();
+                              }
+                              return true;
+                          }
+
+                          return false;
                       }
                   });
 
@@ -208,78 +166,40 @@ jobs:
 
                       @Override
                       public boolean onShowFileChooser(
-                              WebView webView,
+                              WebView view,
                               ValueCallback<Uri[]> callback,
                               FileChooserParams params) {
 
-                          if (filePathCallback != null) {
-                              filePathCallback.onReceiveValue(null);
+                          if (fileCallback != null) {
+                              fileCallback.onReceiveValue(null);
                           }
 
-                          filePathCallback = callback;
+                          fileCallback = callback;
 
                           try {
                               Intent intent = params.createIntent();
-                              startActivityForResult(
-                                      intent,
-                                      FILE_CHOOSER_REQUEST_CODE
+                              intent.putExtra(
+                                  Intent.EXTRA_ALLOW_MULTIPLE,
+                                  true
                               );
-                          } catch (ActivityNotFoundException e) {
-                              filePathCallback = null;
-                              Toast.makeText(
-                                      MainActivity.this,
-                                      "Не удалось открыть выбор файлов",
-                                      Toast.LENGTH_LONG
-                              ).show();
+
+                              startActivityForResult(
+                                  intent,
+                                  FILE_REQUEST
+                              );
+
+                              return true;
+
+                          } catch (Exception e) {
+                              fileCallback = null;
                               return false;
                           }
-
-                          return true;
                       }
                   });
 
                   webView.loadUrl(
                       "https://karopnikitoss-lgtm.github.io/Auto_Baza/"
                   );
-              }
-
-              private boolean handleExternalUrl(String url) {
-                  try {
-                      Uri uri = Uri.parse(url);
-                      String scheme = uri.getScheme();
-
-                      if (scheme == null) {
-                          return false;
-                      }
-
-                      if (scheme.equals("tel")) {
-                          Intent intent = new Intent(
-                                  Intent.ACTION_DIAL,
-                                  uri
-                          );
-                          startActivity(intent);
-                          return true;
-                      }
-
-                      if (scheme.equals("mailto")) {
-                          Intent intent = new Intent(
-                                  Intent.ACTION_SENDTO,
-                                  uri
-                          );
-                          startActivity(intent);
-                          return true;
-                      }
-
-                      return false;
-
-                  } catch (ActivityNotFoundException e) {
-                      Toast.makeText(
-                              this,
-                              "Не найдено приложение для этого действия",
-                              Toast.LENGTH_LONG
-                      ).show();
-                      return true;
-                  }
               }
 
               @Override
@@ -289,28 +209,49 @@ jobs:
                       Intent data) {
 
                   super.onActivityResult(
-                          requestCode,
-                          resultCode,
-                          data
+                      requestCode, resultCode, data
                   );
 
-                  if (requestCode == FILE_CHOOSER_REQUEST_CODE) {
+                  if (requestCode == FILE_REQUEST) {
 
-                      if (filePathCallback != null) {
-                          Uri[] results = WebChromeClient.FileChooserParams.parseResult(
-                                  resultCode,
-                                  data
-                          );
-
-                          filePathCallback.onReceiveValue(results);
-                          filePathCallback = null;
+                      if (fileCallback == null) {
+                          return;
                       }
+
+                      Uri[] results = null;
+
+                      if (resultCode == Activity.RESULT_OK && data != null) {
+
+                          results = WebChromeClient.FileChooserParams
+                              .parseResult(resultCode, data);
+
+                          if (results == null && data.getData() != null) {
+                              results = new Uri[] { data.getData() };
+                          }
+
+                          if (results == null && data.getClipData() != null) {
+                              int count = data.getClipData().getItemCount();
+                              ArrayList<Uri> uris = new ArrayList<>();
+
+                              for (int i = 0; i < count; i++) {
+                                  uris.add(
+                                      data.getClipData()
+                                          .getItemAt(i).getUri()
+                                  );
+                              }
+
+                              results = uris.toArray(new Uri[0]);
+                          }
+                      }
+
+                      fileCallback.onReceiveValue(results);
+                      fileCallback = null;
                   }
               }
 
               @Override
               public void onBackPressed() {
-                  if (webView != null && webView.canGoBack()) {
+                  if (webView.canGoBack()) {
                       webView.goBack();
                   } else {
                       super.onBackPressed();
@@ -319,9 +260,9 @@ jobs:
 
               @Override
               protected void onDestroy() {
-                  if (filePathCallback != null) {
-                      filePathCallback.onReceiveValue(null);
-                      filePathCallback = null;
+                  if (fileCallback != null) {
+                      fileCallback.onReceiveValue(null);
+                      fileCallback = null;
                   }
 
                   if (webView != null) {
@@ -333,12 +274,15 @@ jobs:
           }
           EOF
 
+      - name: Generate Gradle Wrapper
+        run: gradle wrapper --gradle-version 8.9
+
       - name: Build APK
-        run: gradle assembleDebug
+        run: ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: AutoBaza-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+          
