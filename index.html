@@ -9,29 +9,183 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:15px;background:#f1f4f2;color:#202820;font-family:Arial,sans-serif}
-header{background:#16833b;color:white;padding:22px;border-radius:14px;text-align:center;margin-bottom:15px}
-header h1{margin:0;font-size:28px}
-header p{margin:7px 0 0}
-button{border:0;border-radius:9px;padding:13px;font-size:16px;cursor:pointer}
-.primary{background:#16833b;color:white;width:100%;font-weight:bold}
-.secondary{background:#e3eee6;color:#17632f}
-.danger{background:#ffe5e5;color:#a00000}
-.card{background:white;border-radius:12px;padding:15px;margin-top:13px;box-shadow:0 2px 8px #00000012}
-.card h3{margin:0 0 10px}
-input,textarea{width:100%;padding:12px;border:1px solid #ccd5ce;border-radius:8px;margin:6px 0 12px;font-size:16px;background:white}
-label{font-weight:bold;font-size:14px}
-textarea{min-height:75px;resize:vertical}
+
+body{
+  margin:0;
+  padding:15px;
+  background:linear-gradient(145deg,#edf8f0,#f1edff);
+  color:#20252b;
+  font-family:Arial,sans-serif;
+}
+
+header{
+  background:linear-gradient(120deg,#12833c,#5424a8);
+  color:white;
+  padding:25px 18px;
+  border-radius:18px;
+  text-align:center;
+  margin-bottom:17px;
+  box-shadow:0 5px 16px #39207835;
+}
+
+header h1{margin:0;font-size:29px}
+header p{margin:8px 0 0;color:#e8dcff}
+
+h2{color:#38216e}
+
+button{
+  border:0;
+  border-radius:11px;
+  padding:13px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.primary{
+  background:linear-gradient(110deg,#16833b,#6030b0);
+  color:white;
+  width:100%;
+  font-weight:bold;
+  box-shadow:0 3px 9px #44218c30;
+}
+
+.secondary{
+  background:#eee8ff;
+  color:#5425a0;
+}
+
+.danger{
+  background:#ffe5e9;
+  color:#a00025;
+}
+
+.card{
+  background:white;
+  border-radius:15px;
+  padding:16px;
+  margin-top:14px;
+  box-shadow:0 3px 12px #29204412;
+  border:1px solid #e8e1f4;
+}
+
+.card h3{
+  margin:0 0 12px;
+  color:#38216e;
+  font-size:20px;
+}
+
+input,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #d8d0e9;
+  border-radius:10px;
+  margin:7px 0 14px;
+  font-size:16px;
+  background:#fff;
+  outline:none;
+}
+
+input:focus,textarea:focus{
+  border-color:#6636b2;
+  box-shadow:0 0 0 2px #6636b220;
+}
+
+label{
+  font-weight:bold;
+  font-size:14px;
+  color:#432879;
+}
+
+textarea{
+  min-height:80px;
+  resize:vertical;
+}
+
 .hidden{display:none!important}
-.actions{display:flex;gap:8px;margin-top:12px}
+
+.actions{
+  display:flex;
+  gap:8px;
+  margin-top:14px;
+}
+
 .actions button{flex:1}
-.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
-.photo-grid img{width:100%;height:100px;object-fit:cover;border-radius:8px}
+
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:10px;
+}
+
+.photo-grid img{
+  width:100%;
+  height:105px;
+  object-fit:cover;
+  border-radius:9px;
+}
+
 .photo-item{position:relative}
-.photo-item button{position:absolute;right:3px;top:3px;padding:4px 8px;background:#b00000;color:white}
-.doc-row{background:#f0f3f0;border-radius:8px;padding:10px;margin:7px 0;overflow-wrap:anywhere}
-#status{font-size:13px;margin:10px 0;color:#526357}
-a{color:#17632f}
+
+.photo-item button{
+  position:absolute;
+  right:3px;
+  top:3px;
+  padding:4px 9px;
+  background:#b00035;
+  color:white;
+}
+
+.doc-row{
+  background:#f2effa;
+  border-radius:9px;
+  padding:11px;
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+
+#status{
+  font-size:13px;
+  margin:10px 0;
+  color:#526357;
+}
+
+.price{
+  display:inline-block;
+  background:#e9f8ed;
+  color:#137637;
+  padding:8px 12px;
+  border-radius:9px;
+  font-weight:bold;
+  font-size:18px;
+  margin:2px 0 10px;
+}
+
+.call-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  margin-top:13px;
+  padding:14px;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:16px;
+  background:linear-gradient(110deg,#16833b,#5424a8);
+  box-shadow:0 3px 10px #43208030;
+}
+
+.call-button:active{
+  transform:scale(.98);
+}
+
+.car-info{
+  color:#555;
+  line-height:1.5;
+}
 </style>
 </head>
 
@@ -49,10 +203,14 @@ a{color:#17632f}
 </button>
 
 <div id="formBox" class="card hidden">
+
   <h2 id="formTitle">Новый автомобиль</h2>
 
   <label>Марка и модель автомобиля</label>
   <input id="carName" placeholder="Например: Changan UNI-K">
+
+  <label>Цена автомобиля</label>
+  <input id="carPrice" type="number" min="0" placeholder="Например: 2500000">
 
   <label>Год выпуска</label>
   <input id="carYear" placeholder="2024" inputmode="numeric">
@@ -86,8 +244,6 @@ a{color:#17632f}
 <script>
 "use strict";
 
-/* ОСНОВНЫЕ НАСТРОЙКИ */
-
 const CAR_KEY = "autobaza_cars_v1";
 const DB_NAME = "AutoBazaDocuments";
 const DB_VERSION = 2;
@@ -101,8 +257,6 @@ let newPhotos = [];
 let newDocuments = [];
 let photoUrls = [];
 
-/* ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ */
-
 function el(id){
   return document.getElementById(id);
 }
@@ -112,13 +266,13 @@ function setStatus(message){
 }
 
 function makeId(){
-  return Date.now().toString(36) + Math.random().toString(36).slice(2);
+  return Date.now().toString(36)+Math.random().toString(36).slice(2);
 }
 
 function getCars(){
   try{
-    const data = JSON.parse(localStorage.getItem(CAR_KEY) || "[]");
-    return Array.isArray(data) ? data : [];
+    const data = JSON.parse(localStorage.getItem(CAR_KEY)||"[]");
+    return Array.isArray(data)?data:[];
   }catch(error){
     console.error(error);
     return [];
@@ -129,7 +283,7 @@ function saveCars(cars){
   localStorage.setItem(CAR_KEY,JSON.stringify(cars));
 }
 
-/* БАЗА ФОТОГРАФИЙ И ДОКУМЕНТОВ */
+/* БАЗА ФАЙЛОВ */
 
 function openDatabase(){
   return new Promise((resolve,reject)=>{
@@ -138,20 +292,20 @@ function openDatabase(){
       return;
     }
 
-    const request = indexedDB.open(DB_NAME,DB_VERSION);
+    const request=indexedDB.open(DB_NAME,DB_VERSION);
 
-    request.onupgradeneeded = event=>{
-      const database = request.result;
+    request.onupgradeneeded=event=>{
+      const database=request.result;
 
       if(!database.objectStoreNames.contains("photos")){
         database.createObjectStore("photos",{keyPath:"id"});
       }
 
       if(!database.objectStoreNames.contains("documents")){
-        const store = database.createObjectStore("documents",{keyPath:"id"});
+        const store=database.createObjectStore("documents",{keyPath:"id"});
         store.createIndex("carId","carId",{unique:false});
       }else{
-        const store = event.target.transaction.objectStore("documents");
+        const store=event.target.transaction.objectStore("documents");
 
         if(!store.indexNames.contains("carId")){
           store.createIndex("carId","carId",{unique:false});
@@ -159,85 +313,76 @@ function openDatabase(){
       }
     };
 
-    request.onsuccess = ()=>resolve(request.result);
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
 
-    request.onerror = ()=>{
-      reject(request.error || new Error("Не удалось открыть базу"));
-    };
-
-    request.onblocked = ()=>{
-      setStatus("База занята другой вкладкой. Закрой другие вкладки АвтоБазы.");
+    request.onblocked=()=>{
+      setStatus("Закрой другие вкладки АвтоБазы и обнови страницу.");
     };
   });
 }
 
 function dbPut(storeName,item){
   return new Promise((resolve,reject)=>{
-    if(!db) return reject(new Error("База ещё не готова"));
+    if(!db)return reject(new Error("База не готова"));
 
-    const tx = db.transaction(storeName,"readwrite");
+    const tx=db.transaction(storeName,"readwrite");
     tx.objectStore(storeName).put(item);
 
-    tx.oncomplete = ()=>resolve();
-    tx.onerror = ()=>reject(tx.error);
-    tx.onabort = ()=>reject(tx.error);
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error);
+    tx.onabort=()=>reject(tx.error);
   });
 }
 
 function dbDelete(storeName,id){
   return new Promise((resolve,reject)=>{
-    if(!db) return reject(new Error("База ещё не готова"));
-
-    const tx = db.transaction(storeName,"readwrite");
+    const tx=db.transaction(storeName,"readwrite");
     tx.objectStore(storeName).delete(id);
 
-    tx.oncomplete = ()=>resolve();
-    tx.onerror = ()=>reject(tx.error);
-    tx.onabort = ()=>reject(tx.error);
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error);
   });
 }
 
 function dbGetByCar(storeName,carId){
   return new Promise((resolve,reject)=>{
-    if(!db) return reject(new Error("База ещё не готова"));
-
-    const tx = db.transaction(storeName,"readonly");
-    const store = tx.objectStore(storeName);
+    const tx=db.transaction(storeName,"readonly");
+    const store=tx.objectStore(storeName);
 
     if(store.indexNames.contains("carId")){
-      const request = store.index("carId").getAll(carId);
-
-      request.onsuccess = ()=>resolve(request.result || []);
-      request.onerror = ()=>reject(request.error);
+      const request=store.index("carId").getAll(carId);
+      request.onsuccess=()=>resolve(request.result||[]);
+      request.onerror=()=>reject(request.error);
     }else{
-      const request = store.getAll();
+      const request=store.getAll();
 
-      request.onsuccess = ()=>{
-        resolve((request.result || []).filter(item=>item.carId===carId));
+      request.onsuccess=()=>{
+        resolve((request.result||[]).filter(x=>x.carId===carId));
       };
 
-      request.onerror = ()=>reject(request.error);
+      request.onerror=()=>reject(request.error);
     }
   });
 }
 
-/* БЕЗОПАСНЫЙ ПЕРЕНОС СТАРЫХ ФОТОГРАФИЙ */
+/* ПЕРЕНОС СТАРЫХ ФОТО */
 
 async function migrateOldPhotos(){
-  const cars = getCars();
-  let changed = false;
+  const cars=getCars();
+  let changed=false;
 
   for(const car of cars){
-    if(!Array.isArray(car.photos)) continue;
+    if(!Array.isArray(car.photos))continue;
 
-    const oldPhotos = car.photos.filter(photo=>
-      typeof photo==="string" && photo.startsWith("data:image/")
+    const oldPhotos=car.photos.filter(p=>
+      typeof p==="string"&&p.startsWith("data:image/")
     );
 
     for(const data of oldPhotos){
       try{
-        const response = await fetch(data);
-        const blob = await response.blob();
+        const response=await fetch(data);
+        const blob=await response.blob();
 
         await dbPut("photos",{
           id:makeId(),
@@ -245,66 +390,67 @@ async function migrateOldPhotos(){
           blob:blob
         });
 
-        car.photos = car.photos.filter(photo=>photo!==data);
-        changed = true;
+        car.photos=car.photos.filter(p=>p!==data);
+        changed=true;
       }catch(error){
-        console.error("Не удалось перенести фотографию",error);
+        console.error("Ошибка переноса фотографии",error);
       }
     }
   }
 
-  if(changed){
-    saveCars(cars);
-  }
+  if(changed)saveCars(cars);
 }
 
-/* ОТКРЫТИЕ ФОРМЫ */
+/* ФОРМА */
 
 function closePhotoUrls(){
   photoUrls.forEach(url=>URL.revokeObjectURL(url));
-  photoUrls = [];
+  photoUrls=[];
 }
 
 function showForm(id=null){
-  editingId = id;
-  newPhotos = [];
-  newDocuments = [];
-  currentPhotos = [];
-  currentDocuments = [];
+  editingId=id;
+  newPhotos=[];
+  newDocuments=[];
+  currentPhotos=[];
+  currentDocuments=[];
 
   closePhotoUrls();
 
   el("formBox").classList.remove("hidden");
-  el("formTitle").textContent = id ? "Редактирование автомобиля" : "Новый автомобиль";
+  el("formTitle").textContent=id?"Редактирование автомобиля":"Новый автомобиль";
 
-  el("carName").value = "";
-  el("carYear").value = "";
-  el("clientName").value = "";
-  el("clientPhone").value = "";
-  el("carDescription").value = "";
-  el("photoInput").value = "";
-  el("documentInput").value = "";
+  el("carName").value="";
+  el("carPrice").value="";
+  el("carYear").value="";
+  el("clientName").value="";
+  el("clientPhone").value="";
+  el("carDescription").value="";
+  el("photoInput").value="";
+  el("documentInput").value="";
 
   if(id){
-    const car = getCars().find(item=>item.id===id);
+    const car=getCars().find(x=>x.id===id);
 
     if(car){
-      el("carName").value = car.name || "";
-      el("carYear").value = car.year || "";
-      el("clientName").value = car.client || "";
-      el("clientPhone").value = car.phone || "";
-      el("carDescription").value = car.description || "";
+      el("carName").value=car.name||"";
+      el("carPrice").value=car.price||"";
+      el("carYear").value=car.year||"";
+      el("clientName").value=car.client||"";
+      el("clientPhone").value=car.phone||"";
+      el("carDescription").value=car.description||"";
     }
   }
 
   renderPhotoPreview();
   renderDocumentList();
 
-  el("formBox").scrollIntoView({behavior:"smooth",block:"start"});
+  el("formBox").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 
-  if(id && dbReady){
-    loadExistingFiles(id);
-  }
+  if(id&&dbReady)loadExistingFiles(id);
 }
 
 function hideForm(){
@@ -314,48 +460,44 @@ function hideForm(){
 
 async function loadExistingFiles(id){
   try{
-    currentPhotos = await dbGetByCar("photos",id);
-    currentDocuments = await dbGetByCar("documents",id);
+    currentPhotos=await dbGetByCar("photos",id);
+    currentDocuments=await dbGetByCar("documents",id);
 
     renderPhotoPreview();
     renderDocumentList();
   }catch(error){
     console.error(error);
-    setStatus("Не удалось загрузить вложения.");
+    setStatus("Ошибка загрузки вложений.");
   }
 }
 
 /* ФОТОГРАФИИ */
 
 function renderPhotoPreview(){
-  const container = el("photoPreview");
-  container.innerHTML = "";
+  const container=el("photoPreview");
+  container.innerHTML="";
   closePhotoUrls();
 
   currentPhotos.forEach(photo=>{
-    if(!photo.blob) return;
+    if(!photo.blob)return;
 
-    const url = URL.createObjectURL(photo.blob);
+    const url=URL.createObjectURL(photo.blob);
     photoUrls.push(url);
 
-    const item = document.createElement("div");
-    item.className = "photo-item";
+    const item=document.createElement("div");
+    item.className="photo-item";
 
-    const img = document.createElement("img");
-    img.src = url;
+    const img=document.createElement("img");
+    img.src=url;
 
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.textContent = "×";
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.textContent="×";
 
-    remove.onclick = async ()=>{
-      try{
-        await dbDelete("photos",photo.id);
-        currentPhotos = currentPhotos.filter(p=>p.id!==photo.id);
-        renderPhotoPreview();
-      }catch(error){
-        alert("Не удалось удалить фотографию.");
-      }
+    remove.onclick=async()=>{
+      await dbDelete("photos",photo.id);
+      currentPhotos=currentPhotos.filter(p=>p.id!==photo.id);
+      renderPhotoPreview();
     };
 
     item.append(img,remove);
@@ -363,14 +505,14 @@ function renderPhotoPreview(){
   });
 
   newPhotos.forEach(file=>{
-    const url = URL.createObjectURL(file);
+    const url=URL.createObjectURL(file);
     photoUrls.push(url);
 
-    const item = document.createElement("div");
-    item.className = "photo-item";
+    const item=document.createElement("div");
+    item.className="photo-item";
 
-    const img = document.createElement("img");
-    img.src = url;
+    const img=document.createElement("img");
+    img.src=url;
 
     item.appendChild(img);
     container.appendChild(item);
@@ -380,29 +522,25 @@ function renderPhotoPreview(){
 /* ДОКУМЕНТЫ */
 
 function renderDocumentList(){
-  const container = el("documentList");
-  container.innerHTML = "";
+  const container=el("documentList");
+  container.innerHTML="";
 
   currentDocuments.forEach(doc=>{
-    const row = document.createElement("div");
-    row.className = "doc-row";
+    const row=document.createElement("div");
+    row.className="doc-row";
 
-    const name = document.createElement("div");
-    name.textContent = "📄 " + (doc.name || "Документ");
+    const name=document.createElement("div");
+    name.textContent="📄 "+(doc.name||"Документ");
 
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "danger";
-    remove.textContent = "Удалить";
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.className="danger";
+    remove.textContent="Удалить";
 
-    remove.onclick = async ()=>{
-      try{
-        await dbDelete("documents",doc.id);
-        currentDocuments = currentDocuments.filter(x=>x.id!==doc.id);
-        renderDocumentList();
-      }catch(error){
-        alert("Не удалось удалить документ.");
-      }
+    remove.onclick=async()=>{
+      await dbDelete("documents",doc.id);
+      currentDocuments=currentDocuments.filter(x=>x.id!==doc.id);
+      renderDocumentList();
     };
 
     row.append(name,remove);
@@ -410,9 +548,9 @@ function renderDocumentList(){
   });
 
   newDocuments.forEach(file=>{
-    const row = document.createElement("div");
-    row.className = "doc-row";
-    row.textContent = "📎 " + file.name + " (будет сохранён)";
+    const row=document.createElement("div");
+    row.className="doc-row";
+    row.textContent="📎 "+file.name+" (будет сохранён)";
     container.appendChild(row);
   });
 }
@@ -420,33 +558,41 @@ function renderDocumentList(){
 /* ВЫБОР ФАЙЛОВ */
 
 el("photoInput").addEventListener("change",event=>{
-  newPhotos = Array.from(event.target.files || []);
+  newPhotos=Array.from(event.target.files||[]);
   renderPhotoPreview();
 });
 
 el("documentInput").addEventListener("change",event=>{
-  newDocuments = Array.from(event.target.files || []);
+  newDocuments=Array.from(event.target.files||[]);
   renderDocumentList();
 });
 
-/* СОХРАНЕНИЕ АВТОМОБИЛЯ */
+/* СОХРАНЕНИЕ */
 
 async function saveCar(){
-  const name = el("carName").value.trim();
+  const name=el("carName").value.trim();
 
   if(!name){
     alert("Укажи марку и модель автомобиля.");
     return;
   }
 
-  const cars = getCars();
-  const id = editingId || makeId();
-  const oldCar = cars.find(item=>item.id===id) || {};
+  const price=el("carPrice").value.trim();
 
-  const car = {
+  if(price&&Number(price)<0){
+    alert("Цена не может быть отрицательной.");
+    return;
+  }
+
+  const cars=getCars();
+  const id=editingId||makeId();
+  const oldCar=cars.find(x=>x.id===id)||{};
+
+  const car={
     ...oldCar,
     id:id,
     name:name,
+    price:price,
     year:el("carYear").value.trim(),
     client:el("clientName").value.trim(),
     phone:el("clientPhone").value.trim(),
@@ -456,7 +602,7 @@ async function saveCar(){
   try{
     setStatus("Сохранение...");
 
-    if((newPhotos.length || newDocuments.length) && !dbReady){
+    if((newPhotos.length||newDocuments.length)&&!dbReady){
       throw new Error("Хранилище файлов ещё загружается. Подожди немного.");
     }
 
@@ -478,88 +624,96 @@ async function saveCar(){
       });
     }
 
-    const index = cars.findIndex(item=>item.id===id);
+    const index=cars.findIndex(x=>x.id===id);
 
-    if(index>=0){
-      cars[index] = car;
-    }else{
-      cars.unshift(car);
-    }
+    if(index>=0)cars[index]=car;
+    else cars.unshift(car);
 
     saveCars(cars);
 
     hideForm();
     await renderCars();
 
-    setStatus(dbReady ?
-      "База готова. Данные сохранены." :
-      "Автомобиль сохранён. Хранилище файлов ещё загружается."
-    );
+    setStatus("База готова. Данные сохранены.");
 
   }catch(error){
     console.error(error);
-    setStatus("Ошибка сохранения: " + error.message);
+    setStatus("Ошибка сохранения: "+error.message);
     alert(error.message);
   }
 }
 
-/* СПИСОК АВТОМОБИЛЕЙ */
+/* КАРТОЧКИ АВТОМОБИЛЕЙ */
 
 async function renderCars(){
-  const container = el("carsList");
-  container.innerHTML = "";
+  const container=el("carsList");
+  container.innerHTML="";
 
-  const cars = getCars();
+  const cars=getCars();
 
   if(!cars.length){
-    container.innerHTML = '<div class="card">Пока автомобилей нет.</div>';
+    container.innerHTML='<div class="card">Пока автомобилей нет.</div>';
     return;
   }
 
   for(const car of cars){
-    const card = document.createElement("div");
-    card.className = "card";
+    const card=document.createElement("div");
+    card.className="card";
 
-    const title = document.createElement("h3");
-    title.textContent = "🚘 " + (car.name || "Автомобиль");
+    const title=document.createElement("h3");
+    title.textContent="🚘 "+(car.name||"Автомобиль");
 
-    const year = document.createElement("p");
-    year.textContent = "Год: " + (car.year || "не указан");
+    card.appendChild(title);
 
-    const client = document.createElement("p");
-    client.textContent = "Клиент: " + (car.client || "не указан");
+    if(car.price){
+      const price=document.createElement("div");
+      price.className="price";
+      price.textContent="💰 "+Number(car.price).toLocaleString("ru-RU")+" ₽";
+      card.appendChild(price);
+    }
 
-    const phone = document.createElement("p");
-    phone.textContent = "Телефон: " + (car.phone || "не указан");
+    const info=document.createElement("div");
+    info.className="car-info";
 
-    const description = document.createElement("p");
-    description.textContent = car.description || "";
+    const year=document.createElement("p");
+    year.textContent="Год выпуска: "+(car.year||"не указан");
 
-    card.append(title,year,client,phone,description);
+    const client=document.createElement("p");
+    client.textContent="Клиент: "+(car.client||"не указан");
+
+    const phone=document.createElement("p");
+    phone.textContent="Телефон: "+(car.phone||"не указан");
+
+    const description=document.createElement("p");
+    description.textContent=car.description||"";
+
+    info.append(year,client,phone,description);
+    card.appendChild(info);
 
     if(car.phone){
-      const call = document.createElement("a");
-      call.href = "tel:" + car.phone.replace(/[^\d+]/g,"");
-      call.textContent = "📞 Позвонить клиенту";
+      const call=document.createElement("a");
+      call.className="call-button";
+      call.href="tel:"+car.phone.replace(/[^\d+]/g,"");
+      call.innerHTML="☎️ Позвонить клиенту";
       card.appendChild(call);
     }
 
     if(dbReady){
       try{
-        const photos = await dbGetByCar("photos",car.id);
+        const photos=await dbGetByCar("photos",car.id);
 
         if(photos.length){
-          const grid = document.createElement("div");
-          grid.className = "photo-grid";
+          const grid=document.createElement("div");
+          grid.className="photo-grid";
 
           photos.forEach(photo=>{
-            if(!photo.blob) return;
+            if(!photo.blob)return;
 
-            const img = document.createElement("img");
-            const url = URL.createObjectURL(photo.blob);
+            const img=document.createElement("img");
+            const url=URL.createObjectURL(photo.blob);
 
-            img.src = url;
-            img.onclick = ()=>window.open(url,"_blank");
+            img.src=url;
+            img.onclick=()=>window.open(url,"_blank");
 
             grid.appendChild(img);
           });
@@ -567,61 +721,62 @@ async function renderCars(){
           card.appendChild(grid);
         }
 
-        const docs = await dbGetByCar("documents",car.id);
+        const docs=await dbGetByCar("documents",car.id);
 
         if(docs.length){
-          const heading = document.createElement("p");
-          heading.textContent = "📁 Документы:";
+          const heading=document.createElement("p");
+          heading.textContent="📁 Документы:";
           card.appendChild(heading);
 
           docs.forEach(doc=>{
-            const link = document.createElement("a");
-            const url = URL.createObjectURL(doc.blob);
+            const link=document.createElement("a");
+            const url=URL.createObjectURL(doc.blob);
 
-            link.href = url;
-            link.download = doc.name || "document";
-            link.textContent = "📄 " + (doc.name || "Документ");
-            link.style.display = "block";
-            link.style.margin = "7px 0";
+            link.href=url;
+            link.download=doc.name||"document";
+            link.textContent="📄 "+(doc.name||"Документ");
+            link.style.display="block";
+            link.style.margin="8px 0";
 
             card.appendChild(link);
           });
         }
       }catch(error){
-        console.error("Ошибка чтения вложений",error);
+        console.error(error);
       }
     }
 
-    const actions = document.createElement("div");
-    actions.className = "actions";
+    const actions=document.createElement("div");
+    actions.className="actions";
 
-    const edit = document.createElement("button");
-    edit.type = "button";
-    edit.className = "secondary";
-    edit.textContent = "Изменить";
-    edit.onclick = ()=>showForm(car.id);
+    const edit=document.createElement("button");
+    edit.type="button";
+    edit.className="secondary";
+    edit.textContent="Изменить";
+    edit.onclick=()=>showForm(car.id);
 
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "danger";
-    remove.textContent = "Удалить";
-    remove.onclick = ()=>deleteCar(car.id);
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.className="danger";
+    remove.textContent="Удалить";
+    remove.onclick=()=>deleteCar(car.id);
 
     actions.append(edit,remove);
     card.appendChild(actions);
+
     container.appendChild(card);
   }
 }
 
-/* УДАЛЕНИЕ АВТОМОБИЛЯ */
+/* УДАЛЕНИЕ */
 
 async function deleteCar(id){
-  if(!confirm("Удалить автомобиль и его документы?")) return;
+  if(!confirm("Удалить автомобиль и его документы?"))return;
 
   try{
     if(dbReady){
-      const photos = await dbGetByCar("photos",id);
-      const docs = await dbGetByCar("documents",id);
+      const photos=await dbGetByCar("photos",id);
+      const docs=await dbGetByCar("documents",id);
 
       for(const photo of photos){
         await dbDelete("photos",photo.id);
@@ -641,19 +796,18 @@ async function deleteCar(id){
   }
 }
 
-/* ЗАПУСК ПРИЛОЖЕНИЯ */
+/* ЗАПУСК */
 
 async function init(){
-  // Сначала показываем список и разрешаем работу интерфейса.
   await renderCars();
 
-  setStatus("Приложение запущено. Подключение хранилища файлов...");
+  setStatus("Приложение запущено. Подключение хранилища...");
 
   try{
-    db = await openDatabase();
-    dbReady = true;
+    db=await openDatabase();
+    dbReady=true;
 
-    setStatus("Хранилище файлов готово. Проверка старых фотографий...");
+    setStatus("Проверка старых фотографий...");
 
     await migrateOldPhotos();
     await renderCars();
@@ -661,26 +815,18 @@ async function init(){
     setStatus("База готова. Данные сохраняются на устройстве.");
 
   }catch(error){
-    console.error("Ошибка базы:",error);
-    setStatus("Автомобили доступны. Ошибка хранилища файлов: " + error.message);
+    console.error(error);
+    setStatus("Автомобили доступны. Ошибка хранилища файлов: "+error.message);
   }
 }
 
-/* ОБРАБОТЧИКИ КНОПОК */
+/* КНОПКИ */
 
-el("addButton").addEventListener("click",()=>{
-  showForm();
-});
+el("addButton").addEventListener("click",showForm);
+el("saveButton").addEventListener("click",saveCar);
+el("cancelButton").addEventListener("click",hideForm);
 
-el("saveButton").addEventListener("click",()=>{
-  saveCar();
-});
-
-el("cancelButton").addEventListener("click",()=>{
-  hideForm();
-});
-
-/* ЗАПУСК */
+/* СТАРТ */
 
 init();
 
