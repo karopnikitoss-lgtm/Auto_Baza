@@ -150,15 +150,21 @@ textarea{
   color:#526357;
 }
 
+/* ОБНОВЛЁННОЕ ОФОРМЛЕНИЕ ЦЕНЫ */
+
 .price{
-  display:inline-block;
-  background:#e9f8ed;
-  color:#137637;
-  padding:8px 12px;
-  border-radius:9px;
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  background:linear-gradient(110deg,#e1f8e8,#eee5ff);
+  color:#24783d;
+  padding:11px 16px;
+  border-radius:12px;
+  border:1px solid #c9e8d1;
   font-weight:bold;
-  font-size:18px;
-  margin:2px 0 10px;
+  font-size:21px;
+  margin:3px 0 14px;
+  box-shadow:0 3px 9px #44218c12;
 }
 
 .call-button{
@@ -209,7 +215,7 @@ textarea{
   <label>Марка и модель автомобиля</label>
   <input id="carName" placeholder="Например: Changan UNI-K">
 
-  <label>Цена автомобиля</label>
+  <label>Цена автомобиля (₽)</label>
   <input id="carPrice" type="number" min="0" placeholder="Например: 2500000">
 
   <label>Год выпуска</label>
@@ -664,6 +670,8 @@ async function renderCars(){
     title.textContent="🚘 "+(car.name||"Автомобиль");
 
     card.appendChild(title);
+
+    /* ЦЕНА СРАЗУ ПОСЛЕ НАЗВАНИЯ */
 
     if(car.price){
       const price=document.createElement("div");
