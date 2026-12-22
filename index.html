@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -42,6 +43,52 @@ textarea{min-height:80px;resize:vertical}
 .section-title{margin-top:22px;color:#38216e}
 .file-label{display:block;padding:13px;border-radius:10px;background:#eee8ff;color:#5425a0;text-align:center;font-weight:bold;margin:8px 0 14px;cursor:pointer}
 .file-label input{display:none}
+
+/* ПОИСК */
+
+.search-box{
+  position:relative;
+  margin:12px 0 16px;
+}
+
+.search-box-icon{
+  position:absolute;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:19px;
+  pointer-events:none;
+}
+
+#searchInput{
+  width:100%;
+  margin:0;
+  padding:15px 15px 15px 46px;
+  border:1px solid #d8d0e9;
+  border-radius:12px;
+  background:linear-gradient(110deg,#ffffff,#faf8ff);
+  color:#30234d;
+  font-size:16px;
+  box-shadow:0 3px 10px #39207812;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+
+#searchInput::placeholder{
+  color:#89819c;
+}
+
+#searchInput:focus{
+  border-color:#6636b2;
+  box-shadow:0 0 0 3px #6636b220,0 3px 10px #39207812;
+}
+
+.search-hint{
+  font-size:12px;
+  color:#766b91;
+  margin:7px 3px 0;
+}
+
 @media(max-width:360px){.actions{flex-direction:column}.photo-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -95,6 +142,19 @@ textarea{min-height:80px;resize:vertical}
 </div>
 
 <h2 class="section-title">Мои автомобили</h2>
+
+<div class="search-box">
+  <span class="search-box-icon">🔍</span>
+  <input
+    id="searchInput"
+    type="search"
+    placeholder="Поиск автомобиля или клиента..."
+    autocomplete="off"
+    aria-label="Поиск по автомобилям и клиентам"
+  >
+  <div class="search-hint">По названию автомобиля, имени или номеру телефона</div>
+</div>
+
 <div id="carsList"></div>
 
 <script>
@@ -453,6 +513,36 @@ async function renderCarFiles(carId,container){
   }
 }
 
+/* ПОИСК */
+
+function normalizeSearch(value){
+  return String(value||"").trim().toLocaleLowerCase("ru-RU");
+}
+
+function normalizePhone(value){
+  return String(value||"").replace(/\D/g,"");
+}
+
+function filterCars(){
+  const query=normalizeSearch($("searchInput").value);
+
+  if(!query)return cars;
+
+  const phoneQuery=normalizePhone(query);
+
+  return cars.filter(car=>{
+    const name=normalizeSearch(car.name);
+    const client=normalizeSearch(car.client);
+    const phone=normalizePhone(car.phone);
+
+    const nameMatch=name.includes(query);
+    const clientMatch=client.includes(query);
+    const phoneMatch=phoneQuery.length>0&&phone.includes(phoneQuery);
+
+    return nameMatch||clientMatch||phoneMatch;
+  });
+}
+
 /* СПИСОК АВТОМОБИЛЕЙ */
 
 async function renderCars(){
@@ -464,7 +554,14 @@ async function renderCars(){
     return;
   }
 
-  for(const car of cars){
+  const filteredCars=filterCars();
+
+  if(!filteredCars.length){
+    container.innerHTML='<div class="card empty">🔎 Ничего не найдено.<br>Попробуйте изменить поисковый запрос.</div>';
+    return;
+  }
+
+  for(const car of filteredCars){
     const card=document.createElement("div");
     card.className="card";
 
@@ -563,6 +660,10 @@ $("addCarBtn").addEventListener("click",()=>showForm());
 $("saveBtn").addEventListener("click",()=>saveCar());
 $("cancelBtn").addEventListener("click",()=>hideForm());
 
+$("searchInput").addEventListener("input",()=>{
+  renderCars();
+});
+
 $("photoInput").addEventListener("change",event=>{
   const files=Array.from(event.target.files||[]);
   newPhotos.push(...files);
@@ -606,5 +707,3 @@ init();
 </script>
 </body>
 </html>
-
-
