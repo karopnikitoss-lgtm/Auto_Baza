@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,646 +8,907 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#10182b;color:white}
-header{padding:25px 18px;background:linear-gradient(135deg,#0755c9,#7c32d6)}
-header h1{margin:0;font-size:30px}
-header p{margin:8px 0 0;color:#e0eaff}
-main{padding:16px;max-width:750px;margin:auto}
-.search{width:100%;padding:16px;border:0;border-radius:14px;font-size:16px;margin-bottom:15px}
-button{border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:bold;cursor:pointer}
-.add{background:#ff9e26;color:#241300;width:100%;margin-bottom:20px}
-.car{background:#1c2943;border-radius:18px;overflow:hidden;margin-bottom:20px}
-.main-photo{width:100%;height:220px;object-fit:cover;background:#26344f;display:block;cursor:pointer}
-.gallery{display:flex;gap:8px;padding:10px 14px 0;overflow-x:auto}
-.gallery img{width:75px;height:65px;object-fit:cover;border-radius:8px;flex-shrink:0;cursor:pointer}
-.info{padding:16px}
-.info h2{margin:0 0 10px;font-size:23px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.title-photo{width:76px;height:54px;object-fit:cover;border-radius:8px;border:1px solid #536783;cursor:pointer;flex-shrink:0}
-.price{font-size:24px;color:#ffb13b;font-weight:bold;margin-bottom:15px}
-.details{background:#263651;padding:13px;border-radius:12px;margin:10px 0;line-height:1.6;overflow-wrap:anywhere}
-.details strong{color:#ffbd55}
-.desc{color:#d2d9e8;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.buttons{display:flex;gap:8px;margin-top:15px}
-.edit{background:#2777ec;color:white;flex:1}
-.delete{background:#e74a58;color:white}
-.call{display:block;text-align:center;text-decoration:none;color:white;background:#159b68;padding:12px;border-radius:10px;margin-top:10px;font-weight:bold}
-form{display:none;background:#1c2943;padding:18px;border-radius:18px;margin-bottom:20px}
-form h2{margin-top:0}
-label{display:block;margin:15px 0 7px;color:#dce5f8;font-weight:bold}
-input,textarea{width:100%;padding:14px;border:1px solid #40516f;background:#10182b;color:white;border-radius:10px;font-size:16px}
-textarea{min-height:110px;resize:vertical}
-.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.preview-item{position:relative}
-.preview img{width:85px;height:75px;object-fit:cover;border-radius:8px}
-.remove-photo{position:absolute;right:-5px;top:-7px;background:#e74a58;color:white;padding:4px 7px;border-radius:50%;font-size:12px}
-.save{background:#ff9e26;color:#241300;width:100%;margin-top:18px}
-.cancel{background:#52617b;color:white;width:100%;margin-top:8px}
-.empty{text-align:center;color:#aab8d2;padding:35px 10px;white-space:pre-line}
-#count{color:#aab8d2;margin-bottom:15px}
-.photo-count{color:#b6c4df;font-size:13px;margin-top:8px}
-.docs{background:#142139;border:1px solid #344663;border-radius:14px;padding:13px;margin-top:16px}
-.docs h3{margin:0 0 12px;color:#ffbd55}
-.doc-item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #344663;min-width:0}
-.doc-icon{font-size:25px}
-.doc-info{flex:1;min-width:0}
-.doc-name{font-weight:bold;overflow-wrap:anywhere}
-.doc-size{font-size:12px;color:#aab8d2;margin-top:4px}
-.doc-actions{display:flex;gap:5px}
-.doc-actions button{padding:8px;font-size:13px}
-.open-doc{background:#2777ec;color:white}
-.delete-doc{background:#e74a58;color:white}
-.add-doc{background:#ff9e26;color:#241300;width:100%;margin-top:12px}
-.docs-note{font-size:12px;color:#aab8d2;line-height:1.5;margin-top:9px}
-#photoViewer{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:55px 12px 25px}
-#photoViewer.active{display:flex}
-#photoViewer img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:10px}
-#closeViewer{position:absolute;top:12px;right:15px;width:45px;height:45px;border-radius:50%;background:white;color:#111;font-size:25px;padding:0}
-#viewerCounter{position:absolute;bottom:12px;color:white;font-size:14px}
-.viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:55px;background:rgba(255,255,255,.2);color:white;font-size:24px;padding:0}
-#viewerPrev{left:10px}
-#viewerNext{right:10px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10182b;
+ color:white;
+}
+header{
+ padding:24px 18px;
+ background:#172641;
+ text-align:center;
+}
+header h1{margin:0;color:#55df80}
+header p{color:#bdc9dc;margin-bottom:0}
+main{padding:16px;max-width:850px;margin:auto}
+button{
+ border:0;
+ border-radius:9px;
+ padding:12px 15px;
+ font-size:15px;
+ cursor:pointer;
+ font-weight:bold;
+}
+.primary{background:#36c96b;color:#071b10}
+.secondary{background:#304463;color:white}
+.danger{background:#d94b55;color:white}
+.add{
+ width:100%;
+ padding:16px;
+ font-size:17px;
+ margin-bottom:16px;
+}
+input,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #40516d;
+ border-radius:8px;
+ background:#1b2942;
+ color:white;
+ margin:7px 0 14px;
+ font-size:16px;
+}
+label{font-weight:bold;font-size:14px}
+textarea{min-height:85px;resize:vertical}
+.card{
+ background:#1b2942;
+ border:1px solid #344763;
+ border-radius:12px;
+ padding:14px;
+ margin:12px 0;
+}
+.card h3{margin:0 0 9px;color:#67e28a}
+.card p{color:#d2dbea;overflow-wrap:anywhere}
+.price{font-size:20px;color:#62e58a;font-weight:bold}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1}
+.hidden{display:none!important}
+#formBox{margin-bottom:20px}
+.photos{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:10px 0;
+}
+.photos img{
+ width:100%;
+ height:105px;
+ object-fit:cover;
+ border-radius:8px;
+}
+.photoItem{position:relative}
+.photoItem button{
+ position:absolute;
+ right:4px;
+ top:4px;
+ padding:5px 8px;
+ background:#d94b55;
+ color:white;
+}
+.vehiclePhoto{
+ width:100%;
+ max-height:240px;
+ object-fit:cover;
+ border-radius:9px;
+ margin:8px 0;
+}
+hr{border:0;border-top:1px solid #40516d;margin:18px 0}
+.fileRow{
+ background:#263754;
+ border-radius:8px;
+ padding:12px;
+ margin:8px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+.fileRow span{overflow-wrap:anywhere}
+.small{font-size:12px;color:#aabbd2}
+#status{
+ padding:10px;
+ color:#75e89b;
+ text-align:center;
+}
+.empty{text-align:center;color:#aabbd2;padding:25px}
+.viewer{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ background:#000e;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:15px;
+}
+.viewer img{
+ max-width:100%;
+ max-height:85vh;
+ object-fit:contain;
+}
+.viewer button{
+ position:absolute;
+ top:20px;
+ right:20px;
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<h1>🚘 АвтоБаза</h1>
-<p>Твоя личная коллекция автомобилей</p>
+<h1>🚗 АвтоБаза</h1>
+<p>База автомобилей и клиентов</p>
 </header>
 
 <main>
-<input class="search" id="search" placeholder="🔎 Поиск: авто или клиент...">
 
-<button class="add" type="button" onclick="newCar()">＋ Добавить автомобиль</button>
+<button class="primary add" onclick="showForm()">
+＋ Добавить автомобиль
+</button>
 
-<form id="carForm">
-<h2 id="formTitle">Новый автомобиль</h2>
+<input id="search" placeholder="🔎 Поиск автомобиля или клиента..."
+oninput="renderCars()">
+
+<div id="status">Загрузка базы...</div>
+
+<div id="formBox" class="card hidden">
+
+<h2 id="formTitle">Добавить автомобиль</h2>
 
 <label>Название автомобиля</label>
-<input id="name" required placeholder="Например: Changan UNI-K">
+<input id="carName" placeholder="Например: Changan UNI-K">
 
-<label>Цена автомобиля</label>
-<input id="price" placeholder="Например: 3 500 000 ₽">
+<label>Цена</label>
+<input id="carPrice" placeholder="Цена автомобиля">
 
 <label>Имя клиента</label>
-<input id="clientName" placeholder="Например: Александр">
+<input id="clientName" placeholder="Имя клиента">
 
 <label>Номер телефона клиента</label>
-<input id="clientPhone" type="tel" placeholder="+7 900 123-45-67">
+<input id="clientPhone" type="tel" placeholder="+7">
 
 <label>Описание автомобиля</label>
-<textarea id="description" placeholder="Характеристики, комплектация, состояние и другая информация..."></textarea>
+<textarea id="carDescription" placeholder="Описание, комплектация, состояние..."></textarea>
 
-<label>Фотографии автомобиля</label>
-<input id="photos" type="file" accept="image/*" multiple>
+<hr>
 
-<div class="photo-count" id="photoCount"></div>
-<div class="preview" id="preview"></div>
+<h3>📸 Фотографии автомобиля</h3>
+<p class="small">Можно выбрать несколько фотографий. Они сохраняются отдельно от текстовой базы.</p>
 
-<button class="save" type="submit">💾 Сохранить автомобиль</button>
-<button class="cancel" type="button" onclick="closeForm()">Отмена</button>
-</form>
+<input id="photoInput" type="file" accept="image/*" multiple>
 
-<div id="count"></div>
+<div id="photoPreview" class="photos"></div>
+
+<hr>
+
+<h3>📁 Документы автомобиля</h3>
+<p class="small">ПТС, СТС, договоры, PDF и другие файлы.</p>
+
+<input id="documentInput" type="file" multiple>
+
+<div id="documentList"></div>
+
+<hr>
+
+<div class="actions">
+<button class="primary" onclick="saveCar()">Сохранить</button>
+<button class="secondary" onclick="hideForm()">Отмена</button>
+</div>
+
+</div>
+
 <div id="cars"></div>
+
 </main>
 
-<div id="photoViewer">
-<button id="closeViewer" type="button">✕</button>
-<button class="viewer-arrow" id="viewerPrev" type="button">‹</button>
-<img id="viewerImage" alt="Фото автомобиля">
-<button class="viewer-arrow" id="viewerNext" type="button">›</button>
-<div id="viewerCounter"></div>
+<div id="viewer" class="viewer hidden" onclick="closeViewer()">
+<button class="danger">Закрыть ✕</button>
+<img id="viewerImage" alt="Фотография автомобиля">
 </div>
 
 <script>
-'use strict';
+"use strict";
 
-const KEY='autobaza_cars_v1';
+const CAR_KEY = "autobaza_cars_v1";
+const DB_NAME = "AutoBazaDocuments";
 
-let cars=[];
-let editing=null;
-let selectedPhotos=[];
-let viewerPhotos=[];
-let viewerIndex=0;
+let db;
+let cars = [];
+let editingId = null;
+let existingPhotos = [];
+let pendingPhotos = [];
+let previewUrls = [];
+let cardUrls = [];
+let pendingDocuments = [];
+let opening = false;
 
-try{
- cars=JSON.parse(localStorage.getItem(KEY)||'[]');
- if(!Array.isArray(cars))cars=[];
-}catch(e){cars=[];}
-
-/* Просмотр фотографий */
-
-function openPhotoViewer(photos,index){
- if(!photos||!photos.length)return;
- viewerPhotos=photos;
- viewerIndex=index;
- updatePhotoViewer();
- document.getElementById('photoViewer').classList.add('active');
- document.body.style.overflow='hidden';
+function uid(){
+ return "id_" + Date.now() + "_" + Math.random().toString(36).slice(2);
 }
 
-function updatePhotoViewer(){
- const image=document.getElementById('viewerImage');
- image.src=viewerPhotos[viewerIndex];
- document.getElementById('viewerCounter').textContent=(viewerIndex+1)+' / '+viewerPhotos.length;
- document.getElementById('viewerPrev').style.display=viewerPhotos.length>1?'block':'none';
- document.getElementById('viewerNext').style.display=viewerPhotos.length>1?'block':'none';
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, function(c){
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[c];
+ });
 }
 
-function closePhotoViewer(){
- document.getElementById('photoViewer').classList.remove('active');
- document.getElementById('viewerImage').src='';
- document.body.style.overflow='';
+function setStatus(message){
+ document.getElementById("status").textContent=message;
 }
 
-document.getElementById('closeViewer').onclick=closePhotoViewer;
-
-document.getElementById('photoViewer').addEventListener('click',e=>{
- if(e.target.id==='photoViewer')closePhotoViewer();
-});
-
-document.getElementById('viewerPrev').onclick=()=>{
- if(!viewerPhotos.length)return;
- viewerIndex=(viewerIndex-1+viewerPhotos.length)%viewerPhotos.length;
- updatePhotoViewer();
-};
-
-document.getElementById('viewerNext').onclick=()=>{
- if(!viewerPhotos.length)return;
- viewerIndex=(viewerIndex+1)%viewerPhotos.length;
- updatePhotoViewer();
-};
-
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape')closePhotoViewer();
- if(!document.getElementById('photoViewer').classList.contains('active'))return;
- if(e.key==='ArrowRight'){
-  viewerIndex=(viewerIndex+1)%viewerPhotos.length;
-  updatePhotoViewer();
- }
- if(e.key==='ArrowLeft'){
-  viewerIndex=(viewerIndex-1+viewerPhotos.length)%viewerPhotos.length;
-  updatePhotoViewer();
- }
-});
-
-/* База документов */
-
-let dbPromise=null;
-
-function openDatabase(){
- if(dbPromise)return dbPromise;
-
- dbPromise=new Promise((resolve,reject)=>{
-  const request=indexedDB.open('AutoBazaDocuments',1);
-
-  request.onupgradeneeded=()=>{
-   const db=request.result;
-   if(!db.objectStoreNames.contains('documents')){
-    const store=db.createObjectStore('documents',{keyPath:'id'});
-    store.createIndex('carId','carId',{unique:false});
-   }
-  };
-
+function requestResult(request){
+ return new Promise((resolve,reject)=>{
   request.onsuccess=()=>resolve(request.result);
   request.onerror=()=>reject(request.error);
  });
-
- return dbPromise;
 }
 
-async function saveDocument(carId,file){
- const db=await openDatabase();
-
+function transactionDone(tx){
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction('documents','readwrite');
-  tx.objectStore('documents').add({
-   id:carId+'_'+Date.now()+'_'+Math.random().toString(36).slice(2),
-   carId:carId,
-   name:file.name,
-   type:file.type||'application/octet-stream',
-   size:file.size,
-   blob:file,
-   date:new Date().toISOString()
-  });
-  tx.oncomplete=resolve;
+  tx.oncomplete=()=>resolve();
   tx.onerror=()=>reject(tx.error);
+  tx.onabort=()=>reject(tx.error || new Error("Операция отменена"));
  });
 }
 
-async function getDocuments(carId){
- const db=await openDatabase();
+// Открываем существующую базу и добавляем новые хранилища,
+// не удаляя старые документы.
+async function openDatabase(){
 
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction('documents','readonly');
-  const index=tx.objectStore('documents').index('carId');
-  const request=index.getAll(carId);
-  request.onsuccess=()=>resolve(request.result||[]);
-  request.onerror=()=>reject(request.error);
- });
-}
+ function openAt(version){
+  return new Promise((resolve,reject)=>{
+   const request = version
+    ? indexedDB.open(DB_NAME,version)
+    : indexedDB.open(DB_NAME);
 
-async function deleteDocument(id){
- const db=await openDatabase();
+   request.onupgradeneeded=()=>{
+    const database=request.result;
 
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction('documents','readwrite');
-  tx.objectStore('documents').delete(id);
-  tx.oncomplete=resolve;
-  tx.onerror=()=>reject(tx.error);
- });
-}
+    if(!database.objectStoreNames.contains("documents")){
+     const store=database.createObjectStore(
+      "documents",{keyPath:"id"}
+     );
+     store.createIndex("carId","carId",{unique:false});
+    }else{
+     const store=request.transaction.objectStore("documents");
+     if(!store.indexNames.contains("carId")){
+      store.createIndex("carId","carId",{unique:false});
+     }
+    }
 
-async function deleteCarDocuments(carId){
- const docs=await getDocuments(carId);
- for(const doc of docs)await deleteDocument(doc.id);
-}
-
-function persist(){
- try{
-  localStorage.setItem(KEY,JSON.stringify(cars));
-  return true;
- }catch(e){
-  alert('Не хватает места для сохранения фотографий. Уменьши размер фотографий или добавь меньше снимков.');
-  return false;
- }
-}
-
-/* Форма автомобиля */
-
-function newCar(){
- editing=null;
- selectedPhotos=[];
- document.getElementById('carForm').reset();
- document.getElementById('preview').innerHTML='';
- document.getElementById('photoCount').textContent='';
- document.getElementById('formTitle').textContent='Новый автомобиль';
- document.getElementById('carForm').style.display='block';
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function closeForm(){
- document.getElementById('carForm').style.display='none';
-}
-
-function editCar(id){
- const c=cars.find(x=>x.id===id);
- if(!c)return;
-
- editing=id;
- selectedPhotos=[...(c.photos||[])];
-
- document.getElementById('name').value=c.name||'';
- document.getElementById('price').value=c.price||'';
- document.getElementById('clientName').value=c.clientName||'';
- document.getElementById('clientPhone').value=c.clientPhone||'';
- document.getElementById('description').value=c.description||'';
- document.getElementById('photos').value='';
-
- document.getElementById('formTitle').textContent='Редактирование автомобиля';
- showPreview();
- document.getElementById('carForm').style.display='block';
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-async function deleteCar(id){
- if(!confirm('Удалить автомобиль, его документы и информацию о клиенте?'))return;
-
- const oldCars=cars;
- cars=cars.filter(c=>c.id!==id);
-
- if(!persist()){
-  cars=oldCars;
-  return;
- }
-
- try{
-  await deleteCarDocuments(id);
- }catch(e){
-  alert('Автомобиль удалён, но некоторые документы не удалось удалить.');
- }
-
- render();
-}
-
-/* Предпросмотр фотографий */
-
-function showPreview(){
- const preview=document.getElementById('preview');
- preview.innerHTML='';
-
- selectedPhotos.forEach((src,index)=>{
-  const item=document.createElement('div');
-  item.className='preview-item';
-
-  const img=document.createElement('img');
-  img.src=src;
-  img.onclick=()=>openPhotoViewer(selectedPhotos,index);
-
-  const remove=document.createElement('button');
-  remove.type='button';
-  remove.className='remove-photo';
-  remove.textContent='×';
-
-  remove.onclick=()=>{
-   selectedPhotos.splice(index,1);
-   showPreview();
-  };
-
-  item.append(img,remove);
-  preview.append(item);
- });
-
- document.getElementById('photoCount').textContent='Выбрано фотографий: '+selectedPhotos.length;
-}
-
-/* Выбор фотографий */
-
-document.getElementById('photos').addEventListener('change',async e=>{
- const files=Array.from(e.target.files||[]);
-
- for(const file of files){
-  if(!file.type.startsWith('image/'))continue;
-
-  const data=await new Promise(resolve=>{
-   const reader=new FileReader();
-   reader.onload=()=>resolve(reader.result);
-   reader.onerror=()=>resolve(null);
-   reader.readAsDataURL(file);
-  });
-
-  if(data)selectedPhotos.push(data);
- }
-
- showPreview();
- e.target.value='';
-});
-
-/* Сохранение автомобиля */
-
-document.getElementById('carForm').addEventListener('submit',e=>{
- e.preventDefault();
-
- const name=document.getElementById('name').value.trim();
- if(!name)return;
-
- const car={
-  id:editing||Date.now().toString(),
-  name:name,
-  price:document.getElementById('price').value.trim(),
-  clientName:document.getElementById('clientName').value.trim(),
-  clientPhone:document.getElementById('clientPhone').value.trim(),
-  description:document.getElementById('description').value.trim(),
-  photos:selectedPhotos
- };
-
- const oldCars=cars;
-
- if(editing){
-  cars=cars.map(c=>c.id===editing?car:c);
- }else{
-  cars.unshift(car);
- }
-
- if(persist()){
-  closeForm();
-  render();
- }else{
-  cars=oldCars;
- }
-});
-
-/* Вспомогательные функции */
-
-function createElement(tag,className,text){
- const el=document.createElement(tag);
- if(className)el.className=className;
- if(text!==undefined)el.textContent=text;
- return el;
-}
-
-function formatSize(bytes){
- if(bytes<1024)return bytes+' Б';
- if(bytes<1024*1024)return (bytes/1024).toFixed(1)+' КБ';
- return (bytes/1024/1024).toFixed(1)+' МБ';
-}
-
-function iconFor(type,name){
- if(type==='application/pdf'||name.toLowerCase().endsWith('.pdf'))return '📕';
- if(type.startsWith('image/'))return '🖼️';
- return '📄';
-}
-
-/* Документы */
-
-async function showDocuments(carId,container){
- try{
-  const docs=await getDocuments(carId);
-  if(!container.isConnected)return;
-
-  container.innerHTML='';
-
-  if(!docs.length){
-   container.append(createElement('div','docs-note','Документы пока не добавлены.'));
-  }
-
-  docs.forEach(doc=>{
-   const item=createElement('div','doc-item');
-   const icon=createElement('div','doc-icon',iconFor(doc.type,doc.name));
-   const info=createElement('div','doc-info');
-   const name=createElement('div','doc-name',doc.name);
-   const size=createElement('div','doc-size',formatSize(doc.size));
-
-   info.append(name,size);
-
-   const actions=createElement('div','doc-actions');
-   const open=createElement('button','open-doc','Открыть');
-
-   open.onclick=()=>{
-    const url=URL.createObjectURL(doc.blob);
-    const link=document.createElement('a');
-    link.href=url;
-    link.target='_blank';
-    link.rel='noopener';
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-   };
-
-   const del=createElement('button','delete-doc','×');
-   del.title='Удалить документ';
-
-   del.onclick=async()=>{
-    if(!confirm('Удалить документ «'+doc.name+'»?'))return;
-    try{
-     await deleteDocument(doc.id);
-     await showDocuments(carId,container);
-    }catch(e){
-     alert('Не удалось удалить документ.');
+    if(!database.objectStoreNames.contains("photos")){
+     const store=database.createObjectStore(
+      "photos",{keyPath:"id"}
+     );
+     store.createIndex("carId","carId",{unique:false});
+    }else{
+     const store=request.transaction.objectStore("photos");
+     if(!store.indexNames.contains("carId")){
+      store.createIndex("carId","carId",{unique:false});
+     }
     }
    };
 
-   actions.append(open,del);
-   item.append(icon,info,actions);
-   container.append(item);
+   request.onsuccess=()=>resolve(request.result);
+   request.onerror=()=>reject(request.error);
+   request.onblocked=()=>reject(
+    new Error("Закрой другие открытые окна АвтоБазы и повтори запуск.")
+   );
   });
-
- }catch(e){
-  container.textContent='Не удалось загрузить документы. Проверь поддержку хранилища браузером.';
  }
+
+ let database=await openAt();
+
+ const needsUpgrade=
+  !database.objectStoreNames.contains("photos") ||
+  !database.objectStoreNames.contains("documents") ||
+  !database.transaction(["documents"]).objectStore("documents").indexNames.contains("carId");
+
+ if(needsUpgrade){
+  const nextVersion=database.version+1;
+  database.close();
+  database=await openAt(nextVersion);
+ }
+
+ return database;
 }
 
-function addDocumentButton(carId,container){
- const input=document.createElement('input');
- input.type='file';
- input.multiple=true;
- input.accept='.pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx,.txt,application/pdf,image/*';
- input.style.display='none';
+async function dbGet(storeName,id){
+ const tx=db.transaction(storeName,"readonly");
+ const result=await requestResult(tx.objectStore(storeName).get(id));
+ await transactionDone(tx);
+ return result;
+}
 
- input.addEventListener('change',async()=>{
-  const files=Array.from(input.files||[]);
-  if(!files.length)return;
+async function dbPut(storeName,value){
+ const tx=db.transaction(storeName,"readwrite");
+ tx.objectStore(storeName).put(value);
+ await transactionDone(tx);
+}
 
-  try{
-   for(const file of files)await saveDocument(carId,file);
-   alert('Документы добавлены!');
-   await showDocuments(carId,container);
-  }catch(e){
-   alert('Не удалось сохранить документы. Возможно, не хватает места в памяти телефона.');
+async function dbDelete(storeName,id){
+ const tx=db.transaction(storeName,"readwrite");
+ tx.objectStore(storeName).delete(id);
+ await transactionDone(tx);
+}
+
+async function dbGetAllByCar(storeName,carId){
+ const tx=db.transaction(storeName,"readonly");
+ const store=tx.objectStore(storeName);
+ const result=await requestResult(
+  store.index("carId").getAll(carId)
+ );
+ await transactionDone(tx);
+ return result;
+}
+
+// Читаем старую базу. Фотографии ранее хранились
+// в localStorage как Base64. Переносим их в IndexedDB.
+function readCars(){
+ const raw=localStorage.getItem(CAR_KEY);
+ if(!raw) return [];
+
+ const result=JSON.parse(raw);
+ if(!Array.isArray(result)) throw new Error("Неверный формат базы автомобилей.");
+
+ return result;
+}
+
+function writeCars(){
+ localStorage.setItem(CAR_KEY,JSON.stringify(cars));
+}
+
+function dataUrlToBlob(dataUrl){
+ const parts=dataUrl.split(",");
+ const mime=(parts[0].match(/:(.*?);/)||[])[1] || "image/jpeg";
+ const binary=atob(parts[1]);
+ const bytes=new Uint8Array(binary.length);
+
+ for(let i=0;i<binary.length;i++){
+  bytes[i]=binary.charCodeAt(i);
+ }
+
+ return new Blob([bytes],{type:mime});
+}
+
+async function migrateOldPhotos(){
+
+ let changed=false;
+
+ for(const car of cars){
+
+  if(!Array.isArray(car.photos)){
+   car.photos=[];
+   changed=true;
   }
 
-  input.value='';
- });
+  const newPhotos=[];
 
- const button=createElement('button','add-doc','＋ Добавить документы с телефона');
- button.type='button';
- button.onclick=()=>input.click();
+  for(let i=0;i<car.photos.length;i++){
+   const photo=car.photos[i];
 
- container.append(input,button);
-}
+   if(typeof photo==="string" && photo.startsWith("data:")){
 
-/* Отображение автомобилей */
+    const photoId="legacy_"+car.id+"_"+i;
+    const blob=dataUrlToBlob(photo);
 
-function render(){
- const q=document.getElementById('search').value.toLowerCase().trim();
-
- const filtered=cars.filter(c=>{
-  return [c.name,c.clientName,c.clientPhone,c.description]
-   .some(v=>(v||'').toLowerCase().includes(q));
- });
-
- document.getElementById('count').textContent=
-  'Всего автомобилей: '+cars.length+' · Найдено: '+filtered.length;
-
- const container=document.getElementById('cars');
- container.innerHTML='';
-
- if(!filtered.length){
-  container.append(createElement(
-   'div',
-   'empty',
-   cars.length?'🔎 Ничего не найдено':'🚗 Здесь пока нет автомобилей.\nНажми «Добавить автомобиль».'
-  ));
-  return;
- }
-
- filtered.forEach(c=>{
-  const card=createElement('article','car');
-  const photos=c.photos||[];
-
-  if(photos.length){
-   const mainImg=createElement('img','main-photo');
-   mainImg.src=photos[0];
-   mainImg.alt=c.name;
-   mainImg.onclick=()=>openPhotoViewer(photos,0);
-   card.append(mainImg);
-
-   if(photos.length>1){
-    const gallery=createElement('div','gallery');
-
-    photos.slice(1).forEach((src,index)=>{
-     const img=createElement('img');
-     img.src=src;
-     img.alt='Фото автомобиля';
-     img.onclick=()=>openPhotoViewer(photos,index+1);
-     gallery.append(img);
+    await dbPut("photos",{
+     id:photoId,
+     carId:String(car.id),
+     name:"Фотография "+(i+1),
+     type:blob.type,
+     size:blob.size,
+     blob:blob,
+     date:Date.now()
     });
 
-    card.append(gallery);
+    newPhotos.push({
+     id:photoId,
+     name:"Фотография "+(i+1)
+    });
+
+    changed=true;
+
+   }else if(photo && typeof photo==="object" && photo.id){
+
+    newPhotos.push(photo);
+
    }
   }
 
-  const info=createElement('div','info');
-  const title=createElement('h2','',c.name);
-
-  if(photos.length){
-   const thumb=createElement('img','title-photo');
-   thumb.src=photos[0];
-   thumb.alt='Главное фото автомобиля';
-   thumb.title='Нажми, чтобы увеличить фото';
-   thumb.onclick=()=>openPhotoViewer(photos,0);
-   title.append(thumb);
+  if(newPhotos.length!==car.photos.length){
+   changed=true;
   }
 
-  const price=createElement('div','price',c.price||'Цена не указана');
-  const client=createElement('div','details');
+  car.photos=newPhotos;
+ }
 
-  const clientName=createElement('div','');
-  clientName.textContent='👤 Клиент: '+(c.clientName||'Не указан');
+ if(changed){
+  writeCars();
+ }
+}
 
-  const phone=createElement('div','');
-  phone.textContent='📞 Телефон: '+(c.clientPhone||'Не указан');
+function clearPreviewUrls(){
+ previewUrls.forEach(url=>URL.revokeObjectURL(url));
+ previewUrls=[];
+}
 
-  client.append(clientName,phone);
+function clearCardUrls(){
+ cardUrls.forEach(url=>URL.revokeObjectURL(url));
+ cardUrls=[];
+}
 
-  const desc=createElement('p','desc',c.description||'Описание не добавлено');
-  const photoInfo=createElement('div','photo-count','📷 Фотографий: '+photos.length);
+function hideForm(){
+ document.getElementById("formBox").classList.add("hidden");
+ editingId=null;
+ pendingPhotos=[];
+ pendingDocuments=[];
+ existingPhotos=[];
+ clearPreviewUrls();
+}
 
-  const docs=createElement('section','docs');
-  docs.append(createElement('h3','','📁 Документы автомобиля'));
+async function showForm(id=null){
 
-  const docList=createElement('div','');
-  docs.append(docList);
-  addDocumentButton(c.id,docs);
-  showDocuments(c.id,docList);
+ editingId=id;
+ pendingPhotos=[];
+ pendingDocuments=[];
+ existingPhotos=[];
+ clearPreviewUrls();
 
-  const buttons=createElement('div','buttons');
+ document.getElementById("photoInput").value="";
+ document.getElementById("documentInput").value="";
 
-  const edit=createElement('button','edit','✏️ Редактировать');
-  edit.type='button';
-  edit.onclick=()=>editCar(c.id);
+ document.getElementById("carName").value="";
+ document.getElementById("carPrice").value="";
+ document.getElementById("clientName").value="";
+ document.getElementById("clientPhone").value="";
+ document.getElementById("carDescription").value="";
 
-  const del=createElement('button','delete','Удалить');
-  del.type='button';
-  del.onclick=()=>deleteCar(c.id);
+ if(id!==null){
 
-  buttons.append(edit,del);
+  const car=cars.find(c=>String(c.id)===String(id));
+  if(!car) return;
 
-  info.append(title,price,client,desc,photoInfo,docs);
+  document.getElementById("formTitle").textContent="Редактировать автомобиль";
 
-  if(c.clientPhone){
-   const call=document.createElement('a');
-   call.className='call';
-   call.href='tel:'+c.clientPhone.replace(/[^\d+]/g,'');
-   call.textContent='📞 Позвонить клиенту';
-   info.append(call);
-  }
+  document.getElementById("carName").value=car.name||"";
+  document.getElementById("carPrice").value=car.price||"";
+  document.getElementById("clientName").value=car.clientName||"";
+  document.getElementById("clientPhone").value=car.clientPhone||"";
+  document.getElementById("carDescription").value=car.description||"";
 
-  info.append(buttons);
-  card.append(info);
-  container.append(card);
+  existingPhotos=(car.photos||[]).filter(p=>p && p.id);
+
+ }else{
+  document.getElementById("formTitle").textContent="Добавить автомобиль";
+ }
+
+ document.getElementById("formBox").classList.remove("hidden");
+
+ await renderPhotoPreview();
+ await renderDocumentList();
+}
+
+document.getElementById("photoInput").addEventListener("change",async function(){
+
+ const files=Array.from(this.files||[]);
+
+ for(const file of files){
+  if(!file.type.startsWith("image/")) continue;
+  pendingPhotos.push(file);
+ }
+
+ this.value="";
+ await renderPhotoPreview();
+});
+
+async function renderPhotoPreview(){
+
+ clearPreviewUrls();
+
+ const container=document.getElementById("photoPreview");
+ container.innerHTML="";
+
+ for(let i=0;i<existingPhotos.length;i++){
+
+  const photo=existingPhotos[i];
+  const record=await dbGet("photos",photo.id);
+
+  if(!record || !record.blob) continue;
+
+  const url=URL.createObjectURL(record.blob);
+  previewUrls.push(url);
+
+  const item=document.createElement("div");
+  item.className="photoItem";
+
+  const img=document.createElement("img");
+  img.src=url;
+
+  const remove=document.createElement("button");
+  remove.textContent="✕";
+  remove.type="button";
+  remove.onclick=async()=>{
+   const index=existingPhotos.findIndex(p=>p.id===photo.id);
+   if(index!==-1){
+    existingPhotos.splice(index,1);
+    await renderPhotoPreview();
+   }
+  };
+
+  item.append(img,remove);
+  container.append(item);
+ }
+
+ pendingPhotos.forEach((file,index)=>{
+
+  const url=URL.createObjectURL(file);
+  previewUrls.push(url);
+
+  const item=document.createElement("div");
+  item.className="photoItem";
+
+  const img=document.createElement("img");
+  img.src=url;
+
+  const remove=document.createElement("button");
+  remove.textContent="✕";
+  remove.type="button";
+  remove.onclick=async()=>{
+   pendingPhotos.splice(index,1);
+   await renderPhotoPreview();
+  };
+
+  item.append(img,remove);
+  container.append(item);
  });
 }
 
-/* Поиск */
+async function saveCar(){
 
-document.getElementById('search').addEventListener('input',render);
+ const name=document.getElementById("carName").value.trim();
 
-/* Первый запуск */
+ if(!name){
+  alert("Введите название автомобиля.");
+  return;
+ }
 
-render();
+ const saveButton=document.querySelector("#formBox .primary");
+ saveButton.disabled=true;
 
-</script>
-</body>
-</html>
+ try{
 
+  const id=editingId || uid();
+
+  const newPhotoRecords=[];
+
+  for(let i=0;i<pendingPhotos.length;i++){
+
+   const file=pendingPhotos[i];
+   const photoId=uid();
+
+   await dbPut("photos",{
+    id:photoId,
+    carId:String(id),
+    name:file.name,
+    type:file.type,
+    size:file.size,
+    blob:file,
+    date:Date.now()
+   });
+
+   newPhotoRecords.push({
+    id:photoId,
+    name:file.name
+   });
+  }
+
+  const car={
+   id:id,
+   name:name,
+   price:document.getElementById("carPrice").value.trim(),
+   clientName:document.getElementById("clientName").value.trim(),
+   clientPhone:document.getElementById("clientPhone").value.trim(),
+   description:document.getElementById("carDescription").value.trim(),
+   photos:[...existingPhotos,...newPhotoRecords]
+  };
+
+  const index=cars.findIndex(c=>String(c.id)===String(id));
+
+  if(index!==-1){
+   cars[index]=car;
+  }else{
+   cars.unshift(car);
+  }
+
+  writeCars();
+
+  for(const file of pendingDocuments){
+   await dbPut("documents",{
+    id:uid(),
+    carId:String(id),
+    name:file.name,
+    type:file.type,
+    size:file.size,
+    blob:file,
+    date:Date.now()
+   });
+  }
+
+  hideForm();
+  await renderCars();
+
+  setStatus("Автомобиль сохранён!");
+
+ }catch(error){
+
+  console.error(error);
+  alert("Не удалось сохранить данные: "+error.message+
+   "\nПроверь свободное место в телефоне.");
+
+ }finally{
+  saveButton.disabled=false;
+ }
+}
+
+document.getElementById("documentInput").addEventListener("change",async function(){
+
+ const files=Array.from(this.files||[]);
+
+ pendingDocuments.push(...files);
+ this.value="";
+
+ await renderDocumentList();
+});
+
+async function renderDocumentList(){
+
+ const container=document.getElementById("documentList");
+ container.innerHTML="";
+
+ if(editingId===null && pendingDocuments.length===0){
+  return;
+ }
+
+ let saved=[];
+
+ if(editingId!==null){
+  saved=await dbGetAllByCar("documents",String(editingId));
+ }
+
+ saved.forEach(doc=>{
+
+  const row=document.createElement("div");
+  row.className="fileRow";
+
+  const name=document.createElement("span");
+  name.textContent="📄 "+doc.name;
+
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="Удалить";
+  remove.onclick=async()=>{
+   if(!confirm("Удалить документ?")) return;
+   await dbDelete("documents",doc.id);
+   await renderDocumentList();
+  };
+
+  row.append(name,remove);
+  container.append(row);
+ });
+
+ pendingDocuments.forEach((file,index)=>{
+
+  const row=document.createElement("div");
+  row.className="fileRow";
+
+  const name=document.createElement("span");
+  name.textContent="📄 "+file.name+" (новый)";
+
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="✕";
+  remove.onclick=async()=>{
+   pendingDocuments.splice(index,1);
+   await renderDocumentList();
+  };
+
+  row.append(name,remove);
+  container.append(row);
+ });
+}
+
+async function openDocument(id){
+
+ try{
+  const doc=await dbGet("documents",id);
+
+  if(!doc || !doc.blob){
+   alert("Документ не найден.");
+   return;
+  }
+
+  const url=URL.createObjectURL(doc.blob);
+  const win=window.open(url,"_blank");
+
+  if(!win){
+   const link=document.createElement("a");
+   link.href=url;
+   link.download=doc.name;
+   link.click();
+  }
+
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+ }catch(error){
+  alert("Ошибка открытия документа: "+error.message);
+ }
+}
+
+function openViewer(url){
+ document.getElementById("viewerImage").src=url;
+ document.getElementById("viewer").classList.remove("hidden");
+}
+
+function closeViewer(){
+ document.getElementById("viewer").classList.add("hidden");
+ document.getElementById("viewerImage").src="";
+}
+
+async function renderCars(){
+
+ clearCardUrls();
+
+ const container=document.getElementById("cars");
+ container.innerHTML="";
+
+ const query=document.getElementById("search").value.toLowerCase().trim();
+
+ const filtered=cars.filter(car=>{
+  const text=[
+   car.name,
+   car.price,
+   car.clientName,
+   car.clientPhone,
+   car.description
+  ].join(" ").toLowerCase();
+
+  return text.includes(query);
+ });
+
+ if(filtered.length===0){
+  container.innerHTML='<div class="empty">Автомобили не найдены</div>';
+  return;
+ }
+
+ for(const car of filtered){
+
+  const card=document.createElement("div");
+  card.className="card";
+
+  const title=document.createElement("h3");
+  title.textContent=car.name||"Без названия";
+  card.append(title);
+
+  if(car.photos && car.photos.length){
+
+   const record=await dbGet("photos",car.photos[0].id);
+
+   if(record && record.blob){
+
+    const url=URL.createObjectURL(record.blob);
+    cardUrls.push(url);
+
+    const img=document.createElement("img");
+    img.className="vehiclePhoto";
+    img.src=url;
+    img.alt=car.name;
+    img.onclick=()=>openViewer(url);
+
+    card.append(img);
+   }
+  }
+
+  if(car.price){
+   const price=document.createElement("div");
+   price.className="price";
+   price.textContent=car.price;
+   card.append(price);
+  }
+
+  const info=document.createElement("p");
+
+  info.innerHTML=
+   (car.clientName
+    ? "👤 Клиент: "+escapeHTML(car.clientName)+"<br>"
+    :"")+
+   (car.clientPhone
+    ? "📞 Телефон: "+escapeHTML(car.clientPhone)+"<br>"
+    :"")+
+   (car.description
+    ? "📝 "+escapeHTML(car.description)
+    :"");
+
+  card.append(info);
+
+  const photoInfo=document.createElement("p");
+  photoInfo.className="small";
+  photoInfo.textContent="📸 Фотографий: "+(car.photos||[]).length;
+  card.append(photoInfo);
+
+  const photoGrid=document.createElement("div");
+  photoGrid.className="photos";
+
+  for(const photo of (car.photos||[]).slice(1)){
+
+   const record=await dbGet("photos",photo.id);
+   if(!record || !record.blob) continue;
+
+   const url=URL.createObjectURL(record.blob);
+   cardUrls.push(url);
+
+   const img=document.createElement("img");
+   img.src=url;
+   img.alt=photo.name||"Фото";
+   img.onclick=()=>openViewer(url);
+
+   photoGrid.append(img);
+  }
+
+  card.append(photoGrid);
+
+  const documentButton=document.createElement("button");
+  documentButton.className="secondary";
+  documentButton.textContent="📁 Документы";
+
+  documentButton.onclick=async()=>{
+   const docs=await dbGetAllByCar("documents",String(car.id));
+
+   if(!docs.length){
+    alert("Документов пока нет.");
+    return;
+   }
+
+   const list=docs.map((d,i)=>(i+1)+". "+d.name).join("\n");
+   const choice=prompt("Документы:\n"+list+"\n\nВведите номер документа:");
+
+   if(choice===null) return;
+
+   const number=parseInt(choice,10);
+
+   if(number>=1 && number<=docs.length){
+    openDocument(docs[number-1].id);
+   }
+  };
+
+  const edit=document.createElement("button");
+  edit.className="secondary";
+  edit.textContent="✏️ Изменить";
+  edit.onclick=()=>showForm(car.id);
+
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="🗑 Удалить";
+
+  remove.onclick=async()=>{
+   if(!confirm("Удалить автомобиль и его фотографии и документы?")) return;
+
+   try{
+
+    const photos=car.photos||[];
+    const docs=await dbGetAllByCar("documents",String(car.id));
+
+    for(const photo of photos){
+     await dbDelete("photos",photo.id);
+    }
+
+    for(const doc of docs){
+     await dbDelete("document
