@@ -69,8 +69,8 @@ jobs:
                   applicationId 'com.autobaza.app'
                   minSdk 23
                   targetSdk 35
-                  versionCode 4
-                  versionName '1.4'
+                  versionCode 5
+                  versionName '1.5'
               }
           }
           EOF
@@ -83,6 +83,8 @@ jobs:
               <application
                   android:allowBackup="true"
                   android:label="АвтоБаза"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar"
                   android:usesCleartextTraffic="true">
 
@@ -114,7 +116,6 @@ jobs:
           import android.webkit.WebChromeClient;
           import android.webkit.ValueCallback;
           import android.webkit.WebSettings;
-          import android.graphics.Bitmap;
           import java.util.ArrayList;
 
           public class MainActivity extends Activity {
@@ -273,6 +274,38 @@ jobs:
               }
           }
           EOF
+
+      - name: Generate application icon
+        run: |
+          ICON_SOURCE="file_000000003ad881f48f38764f41b73eba.png"
+
+          if [ ! -f "$ICON_SOURCE" ]; then
+            echo "ERROR: Icon file not found: $ICON_SOURCE"
+            echo "Check that the PNG image is in the repository root."
+            exit 1
+          fi
+
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
+          for item in "48 mipmap-mdpi" \
+                      "72 mipmap-hdpi" \
+                      "96 mipmap-xhdpi" \
+                      "144 mipmap-xxhdpi" \
+                      "192 mipmap-xxxhdpi"
+          do
+            set -- $item
+            SIZE="$1"
+            FOLDER="$2"
+
+            mkdir -p "app/src/main/res/$FOLDER"
+
+            convert "$ICON_SOURCE" \
+              -resize "${SIZE}x${SIZE}^" \
+              -gravity center \
+              -extent "${SIZE}x${SIZE}" \
+              "app/src/main/res/$FOLDER/ic_launcher.png"
+          done
 
       - name: Generate Gradle Wrapper
         run: gradle wrapper --gradle-version 8.9
